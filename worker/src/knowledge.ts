@@ -78,7 +78,7 @@ PostgreSQL e Angular. Próximo passo no roadmap: um módulo de RAG para explicar
   },
   {
     id: 'rag-saude',
-    title: { pt: 'Chatbot de saúde com RAG', en: 'Health chatbot with RAG' },
+    title: { pt: 'Chatbot de saúde com RAG', en: 'Healthcare chatbot with RAG' },
     text: `Chatbot de saúde com RAG: assistente para pacientes com busca semântica sobre uma base de
 documentos via embeddings. Regra de segurança: nunca prescreve remédio, só indica o profissional
 certo. Foi uma prova de conceito em projeto interno.`,
