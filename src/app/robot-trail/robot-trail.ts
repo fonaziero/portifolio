@@ -93,13 +93,14 @@ export class RobotTrail {
       this.resizeObserver = new ResizeObserver(onResize);
       this.resizeObserver.observe(this.root());
       this.build();
-    });
 
-    destroyRef.onDestroy(() => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
-      this.resizeObserver?.disconnect();
-      cancelAnimationFrame(this.frame);
+      // A limpeza só existe no navegador: no servidor (pré-renderização) não há window.
+      destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onResize);
+        this.resizeObserver?.disconnect();
+        cancelAnimationFrame(this.frame);
+      });
     });
   }
 
