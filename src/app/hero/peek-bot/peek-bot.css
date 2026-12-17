@@ -316,3 +316,12 @@
   right: -40px;
   font-size: 14px;
 }
+
+/* Chapéu da data comemorativa: sai de cena enquanto a placa está no alto, para não cobri-la. */
+.season-hat {
+  transition: opacity 0.3s;
+}
+
+:host(.sign-up) .season-hat {
+  opacity: 0;
+}

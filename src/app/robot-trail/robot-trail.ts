@@ -11,7 +11,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { I18n } from '../shared/i18n';
+import { SeasonHat } from '../season/season-hat';
 import { prefersReducedMotion } from '../shared/motion';
+import { Season } from '../shared/season';
 
 /** Espaço vazio entre duas seções, onde a trilha pode trocar de lado. */
 interface Gap {
@@ -47,6 +49,7 @@ const SMOOTHING = 0.1;
 
 @Component({
   selector: 'app-robot-trail',
+  imports: [SeasonHat],
   templateUrl: './robot-trail.html',
   styleUrl: './robot-trail.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,8 +64,12 @@ export class RobotTrail {
   protected readonly path = signal('');
   private readonly t = inject(I18n).t;
   private readonly section = signal(0);
+  protected readonly season = inject(Season).current;
   protected readonly message = computed(() => {
     const messages = this.t().robot;
+    const season = this.season();
+    // Na primeira parada, em data comemorativa, ele cumprimenta de acordo.
+    if (season && this.section() === 0) return this.t().seasons[season];
     return messages[this.section()] ?? messages[0];
   });
   protected readonly onRight = signal(false);

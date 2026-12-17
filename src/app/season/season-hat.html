@@ -1,0 +1,33 @@
+@switch (season()) {
+  @case ('natal') {
+    <svg:path class="red" d="M-19 0 C-16 -18 -2 -31 14 -25 L21 -12 C12 -19 4 -15 19 0 Z" />
+    <svg:rect class="white" x="-22" y="-5" width="44" height="9" rx="4.5" />
+    <svg:circle class="white" cx="21" cy="-11" r="4.5" />
+  }
+  @case ('halloween') {
+    <svg:ellipse class="witch" cx="0" cy="-1" rx="27" ry="4.5" />
+    <svg:path class="witch" d="M-13 -3 L3 -34 Q7 -39 13 -33 L8 -31 L13 -3 Z" />
+    <svg:rect class="band" x="-13" y="-10" width="26" height="5" />
+  }
+  @case ('junina') {
+    <svg:ellipse class="straw" cx="0" cy="-1" rx="28" ry="5" />
+    <svg:path class="straw-top" d="M-14 -3 Q-13 -20 0 -20 Q13 -20 14 -3 Z" />
+    <svg:rect class="band" x="-14" y="-8" width="28" height="4" />
+    <svg:path class="patch" d="M-20 -1 h6 M8 -2 h7 M-4 -15 v4" />
+  }
+  @case ('pascoa') {
+    <svg:ellipse class="white" cx="-9" cy="-15" rx="6" ry="15" transform="rotate(-14 -9 -15)" />
+    <svg:ellipse class="pink" cx="-9" cy="-15" rx="2.6" ry="10" transform="rotate(-14 -9 -15)" />
+    <svg:ellipse class="white" cx="9" cy="-15" rx="6" ry="15" transform="rotate(14 9 -15)" />
+    <svg:ellipse class="pink" cx="9" cy="-15" rx="2.6" ry="10" transform="rotate(14 9 -15)" />
+  }
+  @default {
+    <!-- Ano-Novo e Carnaval: chapéu de festa, cada um com suas cores. -->
+    <svg:path class="cone" d="M-12 -1 L0 -30 L12 -1 Z" />
+    <svg:path
+      class="stripe"
+      d="M-8 -10 L8 -10 L6.3 -14.5 L-6.3 -14.5 Z M-4 -20 L4 -20 L2.7 -23.5 L-2.7 -23.5 Z"
+    />
+    <svg:circle class="pom" cx="0" cy="-31" r="3.8" />
+  }
+}

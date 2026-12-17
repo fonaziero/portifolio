@@ -49,6 +49,10 @@
         </g>
       }
     }
+
+    @if (season(); as season) {
+      <g appSeasonHat [season]="season" transform="translate(40 17) scale(1.45)"></g>
+    }
   </g>
 </svg>
 

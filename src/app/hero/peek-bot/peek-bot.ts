@@ -8,8 +8,10 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { SeasonHat } from '../../season/season-hat';
 import { track } from '../../shared/analytics';
 import { Motion } from '../../shared/motion';
+import { Season } from '../../shared/season';
 
 /**
  * Como o robô reage ao terminal:
@@ -35,6 +37,7 @@ export const SIGN_SHOW_MS = 4500;
 /** Robô espiando por trás do terminal do topo. Só decoração: escondido de leitores de tela. */
 @Component({
   selector: 'app-peek-bot',
+  imports: [SeasonHat],
   templateUrl: './peek-bot.html',
   styleUrl: './peek-bot.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +53,7 @@ export class PeekBot {
   readonly sign = input('');
 
   private readonly motion = inject(Motion);
+  protected readonly season = inject(Season).current;
   private readonly raised = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 

@@ -1,3 +1,5 @@
+import type { SeasonId } from '../shared/season';
+
 export type Lang = 'pt' | 'en';
 
 export interface Question {
@@ -107,6 +109,8 @@ export interface Content {
     };
   };
   robot: string[];
+  /** O que o robô da trilha diz primeiro em cada data comemorativa. */
+  seasons: Record<SeasonId, string>;
   a11y: {
     skip: string;
     nav: string;
@@ -321,6 +325,14 @@ const PT: Content = {
     'ouvindo os colegas…',
     'bora conversar?',
   ],
+  seasons: {
+    carnaval: 'é Carnaval! antes do bloco, role ↓',
+    pascoa: 'feliz Páscoa! role ↓',
+    junina: 'arraiá do Victor! role ↓',
+    halloween: 'buu! role, se tiver coragem ↓',
+    natal: 'ho ho ho! feliz Natal — role ↓',
+    'ano-novo': 'feliz Ano-Novo! role ↓',
+  },
   a11y: {
     skip: 'Pular para o conteúdo',
     nav: 'Principal',
@@ -533,6 +545,14 @@ const EN: Content = {
     'asking former teammates…',
     "let's talk?",
   ],
+  seasons: {
+    carnaval: "it's Carnival in Brazil! scroll ↓",
+    pascoa: 'happy Easter! scroll ↓',
+    junina: 'welcome to the June festival! scroll ↓',
+    halloween: 'boo! scroll, if you dare ↓',
+    natal: 'ho ho ho! merry Christmas — scroll ↓',
+    'ano-novo': 'happy New Year! scroll ↓',
+  },
   a11y: {
     skip: 'Skip to content',
     nav: 'Main',
