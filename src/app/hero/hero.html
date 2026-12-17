@@ -28,6 +28,9 @@
 
   <div class="inner">
     <div class="intro">
+      @if (photo) {
+        <img class="photo" [src]="photo" [alt]="t().hero.photoAlt" width="112" height="112" />
+      }
       <p class="status"><span class="dot" aria-hidden="true">●</span> {{ t().hero.status }}</p>
       <h1 id="hero-title" class="name">Victor Fornaziero</h1>
       <p class="tagline">{{ t().hero.tagline }}</p>

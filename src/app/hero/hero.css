@@ -77,6 +77,15 @@
   gap: 24px;
 }
 
+.photo {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--acc);
+  box-shadow: 0 0 32px -8px var(--acc);
+}
+
 .status {
   font-family: var(--font-mono);
   font-size: 14px;

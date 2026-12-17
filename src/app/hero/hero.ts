@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { I18n } from '../shared/i18n';
+import { PHOTO } from '../shared/site';
 import { Motion, prefersReducedMotion } from '../shared/motion';
 
 interface NetLine {
@@ -76,6 +77,7 @@ export class Hero {
   private readonly i18n = inject(I18n);
   protected readonly t = this.i18n.t;
   protected readonly lang = this.i18n.lang;
+  protected readonly photo = PHOTO;
   private readonly motion = inject(Motion);
   protected readonly questions = computed(() => this.t().hero.questions);
 

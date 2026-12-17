@@ -22,6 +22,7 @@ export interface Content {
   nav: { projects: string; stack: string; experience: string; contact: string };
   cv: { label: string; file: string };
   hero: {
+    photoAlt: string;
     status: string;
     tagline: string;
     summary: string;
@@ -77,6 +78,7 @@ const PT: Content = {
   nav: { projects: 'Projetos', stack: 'Stack', experience: 'Experiência', contact: 'Contato' },
   cv: { label: 'Baixar currículo', file: 'cv/curriculo-victor-fornaziero.pdf' },
   hero: {
+    photoAlt: 'Foto de Victor Fornaziero',
     status: 'disponível para novas oportunidades',
     tagline:
       'Full Stack Engineer que constrói produtos web de ponta a ponta — e coloca IA para trabalhar dentro deles.',
@@ -220,6 +222,7 @@ const EN: Content = {
   nav: { projects: 'Projects', stack: 'Stack', experience: 'Experience', contact: 'Contact' },
   cv: { label: 'Download résumé', file: 'cv/resume-victor-fornaziero.pdf' },
   hero: {
+    photoAlt: 'Photo of Victor Fornaziero',
     status: 'open to new opportunities',
     tagline:
       'Full Stack Engineer who builds web products end to end — and puts AI to work inside them.',
