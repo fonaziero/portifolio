@@ -1,45 +1,326 @@
+export type Lang = 'pt' | 'en';
+
 export interface Question {
   label: string;
   question: string;
   answer: string;
 }
 
-export const QUESTIONS: Question[] = [
-  {
-    label: 'quem é você?',
-    question: 'quem é você?',
-    answer:
-      'Sou o Victor, dev full stack brasileiro com 6 anos em TI.\nTrabalho com Angular, React, Node e Java, e gosto de levar IA para dentro de produtos reais.',
+export interface Item {
+  title: string;
+  text: string;
+}
+
+export interface Job {
+  period: string;
+  role: string;
+  text: string;
+}
+
+export interface Content {
+  meta: { title: string; description: string; ogDescription: string };
+  nav: { projects: string; stack: string; experience: string; contact: string; switchTo: string };
+  hero: {
+    status: string;
+    tagline: string;
+    summary: string;
+    cta: string;
+    terminal: string;
+    ready: string;
+    generating: string;
+    questions: Question[];
+  };
+  projects: {
+    eyebrow: string;
+    title: string;
+    openSource: string;
+    inProgress: string;
+    presettle: string;
+    steps: string[];
+    rag: Item & { tag: string };
+    triage: Item & { tag: string };
+    cicd: Item;
+    soon: string;
+    memes: Item;
+    memesStack: string;
+  };
+  stack: { eyebrow: string; title: string; groups: Item[] };
+  experience: {
+    eyebrow: string;
+    title: string;
+    jobs: Job[];
+    educationTitle: string;
+    education: Item[];
+  };
+  contact: { eyebrow: string; title: string; text: string; footer: string };
+  robot: string[];
+}
+
+const PT: Content = {
+  meta: {
+    title: 'Victor Fornaziero — Full Stack Engineer',
+    description:
+      'Portfólio de Victor Fornaziero, Full Stack Engineer (Angular, React, Node.js, Java) com foco em IA aplicada.',
+    ogDescription: 'Construo produtos web de ponta a ponta — e coloco IA para trabalhar dentro deles.',
   },
-  {
-    label: 'o que faz com IA?',
-    question: 'o que você faz com IA?',
-    answer:
-      'Construí um chatbot com RAG e embeddings, um fluxo de triagem de candidatos com n8n + ChatGPT,\ne uso Claude Code no dia a dia para desenvolver mais rápido.',
+  nav: { projects: 'Projetos', stack: 'Stack', experience: 'Experiência', contact: 'Contato', switchTo: 'Switch to English' },
+  hero: {
+    status: 'disponível para novas oportunidades',
+    tagline: 'Full Stack Engineer que constrói produtos web de ponta a ponta — e coloca IA para trabalhar dentro deles.',
+    summary:
+      'Angular, React, Node.js, TypeScript e Java. 6 anos em TI, de projetos para Ford e Bradesco a uma startup portuguesa, onde integrei LLMs, RAG e automações com n8n.',
+    cta: 'Ver projetos',
+    terminal: 'victor.ai — pergunte sobre mim',
+    ready: 'pronto',
+    generating: 'gerando…',
+    questions: [
+      {
+        label: 'quem é você?',
+        question: 'quem é você?',
+        answer:
+          'Sou o Victor, dev full stack brasileiro com 6 anos em TI.\nTrabalho com Angular, React, Node e Java, e gosto de levar IA para dentro de produtos reais.',
+      },
+      {
+        label: 'o que faz com IA?',
+        question: 'o que você faz com IA?',
+        answer:
+          'Construí um chatbot com RAG e embeddings, um fluxo de triagem de candidatos com n8n + ChatGPT,\ne uso Claude Code no dia a dia para desenvolver mais rápido.',
+      },
+      {
+        label: 'projeto favorito?',
+        question: 'qual seu projeto favorito?',
+        answer:
+          'Presettle: antifraude open source para pagamentos instantâneos.\nJava + Spring Boot + Angular, com RAG no roadmap.',
+      },
+      {
+        label: 'está disponível?',
+        question: 'está disponível?',
+        answer: 'Sim! Aberto a vagas remotas, híbridas em SP\ne oportunidades internacionais com relocation.',
+      },
+    ],
   },
-  {
-    label: 'projeto favorito?',
-    question: 'qual seu projeto favorito?',
-    answer:
-      'Presettle: antifraude open source para pagamentos instantâneos.\nJava + Spring Boot + Angular, com RAG no roadmap.',
+  projects: {
+    eyebrow: '01 / projetos',
+    title: 'O que eu construí',
+    openSource: 'open source',
+    inProgress: 'em desenvolvimento',
+    presettle:
+      'Checagem antifraude antes da liquidação, pensada para instituições financeiras pequenas que adotam o FedNow (pagamentos instantâneos nos EUA). Próximo passo no roadmap: um módulo de RAG para explicar as decisões de risco.',
+    steps: [
+      '● pagamento recebido',
+      '  → regras de risco',
+      '  → score antifraude',
+      '  → decisão: liberar / revisar / bloquear',
+      '✓ liquidação',
+    ],
+    rag: {
+      tag: 'IA · RAG',
+      title: 'Chatbot de saúde com RAG',
+      text: 'Assistente para pacientes com busca semântica sobre a base de documentos via embeddings. Regra de segurança: nunca prescreve remédio, só indica o profissional certo. POC em projeto interno.',
+    },
+    triage: {
+      tag: 'IA · automação',
+      title: 'Triagem de candidatos com IA',
+      text: 'Fluxo diário no n8n que lê candidatos coletados por scraper e usa a API do ChatGPT para pontuar a compatibilidade com cada vaga aberta do RH.',
+    },
+    cicd: {
+      title: 'CI/CD do zero',
+      text: 'Propus e implementei os pipelines da intranet e do site da empresa, trocando o deploy manual por GitHub Actions com Docker e runner self-hosted na VPS.',
+    },
+    soon: 'em breve',
+    memes: {
+      title: 'Bot de memes de SP',
+      text: 'Agente que acompanha notícias e publica memes sobre a vida em São Paulo — CPTM, calor, preços — de forma automática.',
+    },
+    memesStack: 'n8n · LLM · redes sociais',
   },
-  {
-    label: 'está disponível?',
-    question: 'está disponível?',
-    answer: 'Sim! Aberto a vagas remotas, híbridas em SP\ne oportunidades internacionais com relocation.',
+  stack: {
+    eyebrow: '02 / stack',
+    title: 'Ferramentas do dia a dia',
+    groups: [
+      { title: 'Front-end', text: 'Angular (desde 2019), React, Next.js, TypeScript' },
+      { title: 'Back-end', text: 'Node.js, Java, Spring Boot, JPA/Hibernate' },
+      { title: 'Dados e cloud', text: 'PostgreSQL, SQL Server, Oracle, MySQL, MongoDB, AWS' },
+      { title: 'IA aplicada', text: 'OpenAI API, RAG, embeddings, n8n, Claude Code' },
+    ],
   },
-];
+  experience: {
+    eyebrow: '03 / experiência',
+    title: 'Trajetória',
+    jobs: [
+      {
+        period: '2023 — 2026',
+        role: 'Full Stack Developer · Nimber',
+        text: 'Startup portuguesa, remoto. Dev principal em vários projetos de clientes; IA, automação e CI/CD.',
+      },
+      {
+        period: '2022 — 2023',
+        role: 'Full Stack Developer · Capgemini',
+        text: 'Java Spring Boot e Angular em projetos corporativos.',
+      },
+      {
+        period: '2019 — 2022',
+        role: 'Estágio → Full Stack · Cognizant',
+        text: 'Início da carreira com Angular e Java, em projetos para grandes clientes como Ford e Bradesco.',
+      },
+    ],
+    educationTitle: 'formação',
+    education: [
+      { title: 'Pós em Front-end Engineering', text: 'FIAP · 2024–2025' },
+      { title: 'Ciência da Computação', text: 'USCS · 2018–2021' },
+      { title: 'AI Driven Dev', text: 'Formação.Dev' },
+      { title: 'Inglês fluente', text: '8 meses de intercâmbio na Irlanda' },
+    ],
+  },
+  contact: {
+    eyebrow: '04 / contato',
+    title: 'Bora construir algo juntos?',
+    text: 'Aberto a vagas remotas, híbridas em São Paulo e oportunidades internacionais com relocation. Moro em Santo André, SP.',
+    footer: 'feito com código e um pouco de IA',
+  },
+  robot: [
+    'oi! sou o bot do Victor — role ↓',
+    'escaneando projetos…',
+    'carregando a stack…',
+    'lendo a trajetória…',
+    'bora conversar?',
+  ],
+};
+
+const EN: Content = {
+  meta: {
+    title: 'Victor Fornaziero — Full Stack Engineer',
+    description:
+      'Portfolio of Victor Fornaziero, Full Stack Engineer (Angular, React, Node.js, Java) focused on applied AI.',
+    ogDescription: 'I build web products end to end — and put AI to work inside them.',
+  },
+  nav: { projects: 'Projects', stack: 'Stack', experience: 'Experience', contact: 'Contact', switchTo: 'Mudar para português' },
+  hero: {
+    status: 'open to new opportunities',
+    tagline: 'Full Stack Engineer who builds web products end to end — and puts AI to work inside them.',
+    summary:
+      'Angular, React, Node.js, TypeScript and Java. 6 years in tech, from projects for Ford and Bradesco to a Portuguese startup, where I integrated LLMs, RAG and n8n automations.',
+    cta: 'See projects',
+    terminal: 'victor.ai — ask me anything',
+    ready: 'ready',
+    generating: 'generating…',
+    questions: [
+      {
+        label: 'who are you?',
+        question: 'who are you?',
+        answer:
+          "I'm Victor, a Brazilian full stack dev with 6 years in tech.\nI work with Angular, React, Node and Java, and I love bringing AI into real products.",
+      },
+      {
+        label: 'what do you do with AI?',
+        question: 'what do you do with AI?',
+        answer:
+          'I built a chatbot with RAG and embeddings, a candidate screening flow with n8n + ChatGPT,\nand I use Claude Code every day to ship faster.',
+      },
+      {
+        label: 'favorite project?',
+        question: "what's your favorite project?",
+        answer:
+          'Presettle: open source fraud prevention for instant payments.\nJava + Spring Boot + Angular, with RAG on the roadmap.',
+      },
+      {
+        label: 'are you available?',
+        question: 'are you available?',
+        answer: 'Yes! Open to remote roles, hybrid in São Paulo\nand international opportunities with relocation.',
+      },
+    ],
+  },
+  projects: {
+    eyebrow: '01 / projects',
+    title: "What I've built",
+    openSource: 'open source',
+    inProgress: 'in progress',
+    presettle:
+      'Pre-settlement fraud checks for small financial institutions adopting FedNow (US instant payments). Next on the roadmap: a RAG module to explain risk decisions.',
+    steps: [
+      '● payment received',
+      '  → risk rules',
+      '  → fraud score',
+      '  → decision: release / review / block',
+      '✓ settlement',
+    ],
+    rag: {
+      tag: 'AI · RAG',
+      title: 'Healthcare chatbot with RAG',
+      text: 'Patient assistant with semantic search over a document base using embeddings. Safety rule: it never prescribes medication, it only points to the right professional. Internal POC.',
+    },
+    triage: {
+      tag: 'AI · automation',
+      title: 'AI candidate screening',
+      text: 'Daily n8n workflow that reads scraped candidates and uses the ChatGPT API to score their fit for each open HR position.',
+    },
+    cicd: {
+      title: 'CI/CD from scratch',
+      text: "I proposed and built the pipelines for the company's intranet and website, replacing manual deploys with GitHub Actions, Docker and a self-hosted runner on the VPS.",
+    },
+    soon: 'coming soon',
+    memes: {
+      title: 'São Paulo meme bot',
+      text: 'An agent that follows the news and automatically posts memes about life in São Paulo — trains, heat, prices.',
+    },
+    memesStack: 'n8n · LLM · social media',
+  },
+  stack: {
+    eyebrow: '02 / stack',
+    title: 'Everyday tools',
+    groups: [
+      { title: 'Front-end', text: 'Angular (since 2019), React, Next.js, TypeScript' },
+      { title: 'Back-end', text: 'Node.js, Java, Spring Boot, JPA/Hibernate' },
+      { title: 'Data & cloud', text: 'PostgreSQL, SQL Server, Oracle, MySQL, MongoDB, AWS' },
+      { title: 'Applied AI', text: 'OpenAI API, RAG, embeddings, n8n, Claude Code' },
+    ],
+  },
+  experience: {
+    eyebrow: '03 / experience',
+    title: 'Career',
+    jobs: [
+      {
+        period: '2023 — 2026',
+        role: 'Full Stack Developer · Nimber',
+        text: 'Portuguese startup, remote. Lead dev on several client projects; AI, automation and CI/CD.',
+      },
+      {
+        period: '2022 — 2023',
+        role: 'Full Stack Developer · Capgemini',
+        text: 'Java Spring Boot and Angular on enterprise projects.',
+      },
+      {
+        period: '2019 — 2022',
+        role: 'Intern → Full Stack · Cognizant',
+        text: 'Started my career with Angular and Java, on projects for major clients such as Ford and Bradesco.',
+      },
+    ],
+    educationTitle: 'education',
+    education: [
+      { title: 'Postgrad in Front-end Engineering', text: 'FIAP · 2024–2025' },
+      { title: 'B.Sc. Computer Science', text: 'USCS · 2018–2021' },
+      { title: 'AI Driven Dev', text: 'Formação.Dev' },
+      { title: 'Fluent English', text: '8 months living in Ireland' },
+    ],
+  },
+  contact: {
+    eyebrow: '04 / contact',
+    title: "Let's build something together?",
+    text: "Open to remote roles, hybrid in São Paulo and international opportunities with relocation. Based in Santo André, Brazil.",
+    footer: 'made with code and a bit of AI',
+  },
+  robot: [
+    "hi! I'm Victor's bot — scroll ↓",
+    'scanning projects…',
+    'loading the stack…',
+    'reading the career path…',
+    "let's talk?",
+  ],
+};
+
+export const CONTENT: Record<Lang, Content> = { pt: PT, en: EN };
 
 export const TOKENS = [
   'angular', 'react', 'next.js', 'typescript', 'node.js', 'java', 'spring boot', 'postgresql',
   'aws', 'docker', 'github actions', 'openai api', 'rag', 'embeddings', 'n8n', 'claude code',
-];
-
-/** Mensagens do robô, na ordem das seções que ele percorre. */
-export const ROBOT_MESSAGES = [
-  'oi! sou o bot do Victor — role ↓',
-  'escaneando projetos…',
-  'carregando a stack…',
-  'lendo a trajetória…',
-  'bora conversar?',
 ];

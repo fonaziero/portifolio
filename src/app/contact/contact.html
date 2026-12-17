@@ -1,13 +1,12 @@
 <section id="contato" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px">
 <div class="grid-bg" style="border: 1px solid #222B35; border-radius: 18px; padding: 56px 40px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">04 / contato</p>
-<h2 style="margin: 0; font-size: 44px; line-height: 1.1; max-width: 760px">Bora construir algo juntos?</h2>
-<p style="margin: 0; color: #A9B4BF; max-width: 620px">Aberto a vagas remotas, híbridas em São Paulo e oportunidades internacionais com relocation. Moro em Santo André, SP.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">{{ t().contact.eyebrow }}</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; max-width: 760px">{{ t().contact.title }}</h2>
+<p style="margin: 0; color: #A9B4BF; max-width: 620px">{{ t().contact.text }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-<a href="mailto:[SEU EMAIL]" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--acc); color: #06140A; font-weight: 600; border-radius: 10px">[SEU EMAIL]</a>
-<a href="https://www.linkedin.com/in/victor-carnevale-fornaziero-9771aa151/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">LinkedIn</a>
-<a href="https://github.com/fonaziero" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">GitHub</a>
+<a href="https://www.linkedin.com/in/victor-carnevale-fornaziero-9771aa151/" data-umami-event="contact-linkedin" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">LinkedIn</a>
+<a href="https://github.com/fonaziero" data-umami-event="contact-github" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">GitHub</a>
 </div>
 </div>
-<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6F7C89">© {{ year }} Victor Carnevale Fornaziero · feito com código e um pouco de IA</p>
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6F7C89">© {{ year }} Victor Carnevale Fornaziero · {{ t().contact.footer }}</p>
 </section>

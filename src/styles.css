@@ -15,14 +15,14 @@ a{color:#7CF29A;text-decoration:none}a:hover{color:#B6F9C8}
 .scan{position:absolute;left:0;right:0;top:0;height:90px;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 9%,transparent),transparent);animation:scan 5s linear infinite}
 @keyframes scan{from{transform:translateY(-90px)}to{transform:translateY(420px)}}
 .dot{animation:dot 1.6s ease-in-out infinite}@keyframes dot{50%{opacity:.25}}
-.tick{animation:tick 45s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.tick{animation:tick 90s linear infinite}#ticker:hover .tick{animation-play-state:paused}@keyframes tick{to{transform:translateX(-50%)}}
 .card{transition:border-color .25s,box-shadow .25s,transform .25s}
 .card:hover{border-color:var(--acc)!important;box-shadow:0 0 36px -10px var(--acc);transform:translateY(-3px)}
 .step{animation:step 5s linear infinite}@keyframes step{0%,22%,100%{color:#8E9BA8;text-shadow:none}4%,16%{color:var(--acc);text-shadow:0 0 12px var(--acc)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
 .flame{transform-box:fill-box;transform-origin:top;animation:flame .22s ease-in-out infinite alternate}@keyframes flame{to{transform:scaleY(.55);opacity:.4}}
 .bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion: reduce){.cur,.flow,.node,.scan,.dot,.tick,.step,.eye,.flame,.bob{animation:none}.scan{display:none}.card:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.cur,.flow,.node,.scan,.dot,.step,.eye,.flame,.bob{animation:none}.scan{display:none}.card:hover{transform:none}}
 .chip{font-family:'JetBrains Mono',monospace;font-size:13px;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer;transition:all .2s;background:transparent;color:#A9B4BF;border:1px solid #2A3440}
 .chip:hover{border-color:var(--acc);color:#E6EDF3}
 .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border-color:var(--acc);box-shadow:0 0 18px -6px var(--acc)}

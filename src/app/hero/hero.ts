@@ -3,10 +3,12 @@ import {
   Component,
   DestroyRef,
   computed,
+  effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
-import { QUESTIONS } from '../data/content';
+import { I18n } from '../shared/i18n';
 import { prefersReducedMotion } from '../shared/motion';
 
 interface NetLine {
@@ -66,12 +68,13 @@ function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
 })
 export class Hero {
   protected readonly network = buildNetwork();
-  protected readonly questions = QUESTIONS;
+  protected readonly t = inject(I18n).t;
+  protected readonly questions = computed(() => this.t().hero.questions);
 
   protected readonly picked = signal(0);
   private readonly typed = signal(0);
 
-  protected readonly current = computed(() => this.questions[this.picked()]);
+  protected readonly current = computed(() => this.questions()[this.picked()]);
   protected readonly typedAnswer = computed(() => this.current().answer.slice(0, this.typed()));
   protected readonly done = computed(() => this.typed() >= this.current().answer.length);
 
@@ -79,12 +82,15 @@ export class Hero {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
-    this.type();
+    // Digita de novo sempre que a pergunta ou o idioma mudam.
+    effect(() => {
+      this.current();
+      untracked(() => this.type());
+    });
   }
 
   protected pick(index: number): void {
     this.picked.set(index);
-    this.type();
   }
 
   /** Efeito de "LLM gerando resposta": revela o texto aos poucos. */

@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { I18n } from '../shared/i18n';
 
 @Component({
   selector: 'app-projects',
   templateUrl: './projects.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Projects {}
+export class Projects {
+  protected readonly t = inject(I18n).t;
+}

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { I18n } from '../shared/i18n';
 
 @Component({
   selector: 'app-contact',
@@ -6,5 +7,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
+  protected readonly t = inject(I18n).t;
   protected readonly year = new Date().getFullYear();
 }

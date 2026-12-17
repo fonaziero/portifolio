@@ -1,10 +1,9 @@
 <section id="stack" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 48px">
-<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">02 / stack</p>
-<h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15">Ferramentas do dia a dia</h2>
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">{{ t().stack.eyebrow }}</p>
+<h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15">{{ t().stack.title }}</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="border-top: 2px solid var(--acc); padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px">Front-end</h3><p style="margin: 0; color: #A9B4BF; font-size: 16px">Angular (desde 2019), React, Next.js, TypeScript</p></div>
-<div style="border-top: 2px solid #2A3440; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px">Back-end</h3><p style="margin: 0; color: #A9B4BF; font-size: 16px">Node.js, Java, Spring Boot, JPA/Hibernate</p></div>
-<div style="border-top: 2px solid #2A3440; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px">Dados e cloud</h3><p style="margin: 0; color: #A9B4BF; font-size: 16px">PostgreSQL, SQL Server, Oracle, MySQL, MongoDB, AWS</p></div>
-<div style="border-top: 2px solid #2A3440; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px">IA aplicada</h3><p style="margin: 0; color: #A9B4BF; font-size: 16px">OpenAI API, RAG, embeddings, n8n, Claude Code</p></div>
+@for (g of t().stack.groups; track $index; let first = $first) {
+  <div style="padding-top: 16px" [style.border-top]="first ? '2px solid var(--acc)' : '2px solid #2A3440'"><h3 style="margin: 0 0 8px; font-size: 18px">{{ g.title }}</h3><p style="margin: 0; color: #A9B4BF; font-size: 16px">{{ g.text }}</p></div>
+}
 </div>
 </section>

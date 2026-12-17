@@ -4,12 +4,13 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
-import { ROBOT_MESSAGES } from '../data/content';
+import { I18n } from '../shared/i18n';
 import { prefersReducedMotion } from '../shared/motion';
 
 /** Espaço vazio entre duas seções, onde a trilha pode trocar de lado. */
@@ -57,7 +58,12 @@ export class RobotTrail {
   protected readonly width = signal(0);
   protected readonly height = signal(0);
   protected readonly path = signal('');
-  protected readonly message = signal(ROBOT_MESSAGES[0]);
+  private readonly t = inject(I18n).t;
+  private readonly section = signal(0);
+  protected readonly message = computed(() => {
+    const messages = this.t().robot;
+    return messages[this.section()] ?? messages[0];
+  });
   protected readonly onRight = signal(false);
 
   private readonly litPath = viewChild<ElementRef<SVGPathElement>>('lit');
@@ -257,7 +263,7 @@ export class RobotTrail {
     this.gaps.forEach((g, k) => {
       if (p.y > g.bottom + 30) section = k + 1;
     });
-    this.message.set(ROBOT_MESSAGES[section] ?? ROBOT_MESSAGES[0]);
+    this.section.set(section);
     this.onRight.set(p.x > this.width() / 2);
   }
 }

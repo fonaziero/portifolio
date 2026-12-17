@@ -9,14 +9,14 @@
 </svg>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 104px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)"><span class="dot">●</span> disponível para novas oportunidades</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)"><span class="dot">●</span> {{ t().hero.status }}</p>
 <h1 class="glow" style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Victor Fornaziero</h1>
-<p style="margin: 0; font-size: 24px; line-height: 1.35; color: #C9D3DD; font-weight: 500">Full Stack Engineer que constrói produtos web de ponta a ponta — e coloca IA para trabalhar dentro deles.</p>
-<p style="margin: 0; color: #8E9BA8; max-width: 560px">Angular, React, Node.js, TypeScript e Java. 6 anos em TI, de projetos para Ford e Bradesco a uma startup portuguesa, onde integrei LLMs, RAG e automações com n8n.</p>
+<p style="margin: 0; font-size: 24px; line-height: 1.35; color: #C9D3DD; font-weight: 500">{{ t().hero.tagline }}</p>
+<p style="margin: 0; color: #8E9BA8; max-width: 560px">{{ t().hero.summary }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-<a href="#projetos" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--acc); color: #06140A; font-weight: 600; border-radius: 10px">Ver projetos</a>
-<a href="https://github.com/fonaziero" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">GitHub</a>
-<a href="https://www.linkedin.com/in/victor-carnevale-fornaziero-9771aa151/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">LinkedIn</a>
+<a href="#projetos" data-umami-event="hero-see-projects" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--acc); color: #06140A; font-weight: 600; border-radius: 10px">{{ t().hero.cta }}</a>
+<a href="https://github.com/fonaziero" data-umami-event="hero-github" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">GitHub</a>
+<a href="https://www.linkedin.com/in/victor-carnevale-fornaziero-9771aa151/" data-umami-event="hero-linkedin" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A3440; color: #E6EDF3; border-radius: 10px">LinkedIn</a>
 </div>
 </div>
 
@@ -25,16 +25,16 @@
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #3A4552"></span>
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #3A4552"></span>
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #3A4552"></span>
-<span style="margin-left: 8px; color: #8E9BA8">victor.ai — pergunte sobre mim</span>
-<span style="margin-left: auto; font-size: 12px" [style.color]="done() ? '#8E9BA8' : 'var(--acc)'"><span class="dot">●</span> {{ done() ? 'pronto' : 'gerando…' }}</span>
+<span style="margin-left: 8px; color: #8E9BA8">{{ t().hero.terminal }}</span>
+<span style="margin-left: auto; font-size: 12px" [style.color]="done() ? '#8E9BA8' : 'var(--acc)'"><span class="dot">●</span> {{ done() ? t().hero.ready : t().hero.generating }}</span>
 </div>
 <div class="scan" aria-hidden="true"></div>
 <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
 <div style="color: #8E9BA8">$ ask <span style="color: #E6EDF3">"{{ current().question }}"</span></div>
 <div aria-live="polite" style="color: #D6DEE6; line-height: 1.65; min-height: 132px; white-space: pre-line">{{ typedAnswer() }} <span class="cur" aria-hidden="true"></span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px dashed #222B35">
-@for (q of questions; track q.label; let i = $index) {
-  <button type="button" class="chip" [attr.aria-pressed]="i === picked()" (click)="pick(i)">{{ q.label }}</button>
+@for (q of questions(); track $index; let i = $index) {
+  <button type="button" class="chip" [attr.aria-pressed]="i === picked()" (click)="pick(i)" data-umami-event="ask-question" [attr.data-umami-event-question]="i + 1">{{ q.label }}</button>
 }
 </div>
 </div>

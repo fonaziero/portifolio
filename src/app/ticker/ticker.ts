@@ -7,6 +7,6 @@ import { TOKENS } from '../data/content';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Ticker {
-  /** Duplicado para o loop infinito do letreiro ficar contínuo. */
-  protected readonly tokens = [...TOKENS, ...TOKENS];
+  /** Quatro cópias: a animação desloca metade (duas cópias), o que cobre até telas ultralargas sem buraco. */
+  protected readonly tokens = [...TOKENS, ...TOKENS, ...TOKENS, ...TOKENS];
 }
