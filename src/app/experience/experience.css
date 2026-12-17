@@ -1,0 +1,66 @@
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.timeline {
+  flex: 2 1 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line-2);
+}
+
+.job {
+  padding: 0 0 32px 28px;
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job-period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-4);
+}
+
+.job-period.current {
+  color: var(--acc);
+}
+
+.job-role {
+  margin: 4px 0;
+  font-size: 20px;
+}
+
+.job-text {
+  color: var(--text-3);
+  font-size: 16px;
+}
+
+.education {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.education-title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-4);
+}
+
+.education-name {
+  font-weight: 600;
+}
+
+.education-detail {
+  color: var(--text-4);
+  font-size: 15px;
+}

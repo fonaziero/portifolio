@@ -1,0 +1,264 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Rede neural decorativa ---------- */
+
+.network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 5%, #000 55%);
+}
+
+.syn {
+  fill: none;
+  stroke: var(--acc);
+  stroke-opacity: 0.09;
+  stroke-width: 1;
+}
+
+.flow {
+  fill: none;
+  stroke: var(--acc);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+  stroke-dasharray: 10 640;
+  stroke-linecap: round;
+  animation: flow 3.6s linear infinite;
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 650;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.node {
+  fill: var(--bg);
+  stroke: var(--acc);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    stroke-opacity: 1;
+    fill: var(--acc);
+  }
+}
+
+/* ---------- Apresentação ---------- */
+
+.inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 104px 32px 96px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+.intro {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--acc);
+}
+
+.name {
+  font-size: clamp(40px, 11vw, 64px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--acc) 35%, transparent);
+}
+
+.tagline {
+  font-size: clamp(20px, 5vw, 24px);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.summary {
+  max-width: 560px;
+  color: var(--text-4);
+}
+
+/* ---------- Terminal "victor.ai" ---------- */
+
+.terminal {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 0;
+  overflow: hidden;
+  background: #0f1318d9;
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-3);
+  border-radius: 14px;
+  box-shadow: 0 24px 80px -30px #000;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.window-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--line-4);
+}
+
+.terminal-title {
+  margin-left: 8px;
+  color: var(--text-4);
+}
+
+.terminal-state {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-4);
+}
+
+.terminal-state.busy {
+  color: var(--acc);
+}
+
+.scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--acc) 9%, transparent),
+    transparent
+  );
+  animation: scan 5s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-90px);
+  }
+  to {
+    transform: translateY(420px);
+  }
+}
+
+.terminal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.prompt {
+  color: var(--text-4);
+}
+
+.prompt-question {
+  color: var(--text);
+}
+
+.answer {
+  min-height: 132px;
+  color: #d6dee6;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.cursor {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  vertical-align: -3px;
+  background: var(--acc);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--line-3);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--acc);
+  color: var(--text);
+}
+
+.chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border-color: var(--acc);
+  color: var(--acc);
+  box-shadow: 0 0 18px -6px var(--acc);
+}
+
+@media (forced-colors: active) {
+  .chip[aria-pressed='true'] {
+    border-width: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .node,
+  .cursor {
+    animation: none;
+  }
+
+  .scan {
+    display: none;
+  }
+}

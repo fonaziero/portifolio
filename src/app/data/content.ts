@@ -19,7 +19,7 @@ export interface Job {
 
 export interface Content {
   meta: { title: string; description: string; ogDescription: string };
-  nav: { projects: string; stack: string; experience: string; contact: string; switchTo: string };
+  nav: { projects: string; stack: string; experience: string; contact: string };
   hero: {
     status: string;
     tagline: string;
@@ -54,6 +54,15 @@ export interface Content {
   };
   contact: { eyebrow: string; title: string; text: string; footer: string };
   robot: string[];
+  a11y: {
+    skip: string;
+    nav: string;
+    switchLang: string;
+    questions: string;
+    flow: string;
+    pause: string;
+    play: string;
+  };
 }
 
 const PT: Content = {
@@ -64,13 +73,7 @@ const PT: Content = {
     ogDescription:
       'Construo produtos web de ponta a ponta — e coloco IA para trabalhar dentro deles.',
   },
-  nav: {
-    projects: 'Projetos',
-    stack: 'Stack',
-    experience: 'Experiência',
-    contact: 'Contato',
-    switchTo: 'Switch to English',
-  },
+  nav: { projects: 'Projetos', stack: 'Stack', experience: 'Experiência', contact: 'Contato' },
   hero: {
     status: 'disponível para novas oportunidades',
     tagline:
@@ -116,11 +119,11 @@ const PT: Content = {
     presettle:
       'Checagem antifraude antes da liquidação, pensada para instituições financeiras pequenas que adotam o FedNow (pagamentos instantâneos nos EUA). Próximo passo no roadmap: um módulo de RAG para explicar as decisões de risco.',
     steps: [
-      '● pagamento recebido',
-      '  → regras de risco',
-      '  → score antifraude',
-      '  → decisão: liberar / revisar / bloquear',
-      '✓ liquidação',
+      'pagamento recebido',
+      'regras de risco',
+      'score antifraude',
+      'decisão: liberar / revisar / bloquear',
+      'liquidação',
     ],
     rag: {
       tag: 'IA · RAG',
@@ -194,6 +197,15 @@ const PT: Content = {
     'lendo a trajetória…',
     'bora conversar?',
   ],
+  a11y: {
+    skip: 'Pular para o conteúdo',
+    nav: 'Principal',
+    switchLang: 'Switch to English',
+    questions: 'Perguntas sugeridas',
+    flow: 'Fluxo do Presettle',
+    pause: 'Pausar animações',
+    play: 'Retomar animações',
+  },
 };
 
 const EN: Content = {
@@ -203,13 +215,7 @@ const EN: Content = {
       'Portfolio of Victor Fornaziero, Full Stack Engineer (Angular, React, Node.js, Java) focused on applied AI.',
     ogDescription: 'I build web products end to end — and put AI to work inside them.',
   },
-  nav: {
-    projects: 'Projects',
-    stack: 'Stack',
-    experience: 'Experience',
-    contact: 'Contact',
-    switchTo: 'Mudar para português',
-  },
+  nav: { projects: 'Projects', stack: 'Stack', experience: 'Experience', contact: 'Contact' },
   hero: {
     status: 'open to new opportunities',
     tagline:
@@ -255,11 +261,11 @@ const EN: Content = {
     presettle:
       'Pre-settlement fraud checks for small financial institutions adopting FedNow (US instant payments). Next on the roadmap: a RAG module to explain risk decisions.',
     steps: [
-      '● payment received',
-      '  → risk rules',
-      '  → fraud score',
-      '  → decision: release / review / block',
-      '✓ settlement',
+      'payment received',
+      'risk rules',
+      'fraud score',
+      'decision: release / review / block',
+      'settlement',
     ],
     rag: {
       tag: 'AI · RAG',
@@ -333,6 +339,15 @@ const EN: Content = {
     'reading the career path…',
     "let's talk?",
   ],
+  a11y: {
+    skip: 'Skip to content',
+    nav: 'Main',
+    switchLang: 'Mudar para português',
+    questions: 'Suggested questions',
+    flow: 'Presettle flow',
+    pause: 'Pause animations',
+    play: 'Play animations',
+  },
 };
 
 export const CONTENT: Record<Lang, Content> = { pt: PT, en: EN };

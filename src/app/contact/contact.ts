@@ -4,6 +4,7 @@ import { I18n } from '../shared/i18n';
 @Component({
   selector: 'app-contact',
   templateUrl: './contact.html',
+  styleUrl: './contact.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {

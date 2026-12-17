@@ -1,258 +1,236 @@
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
 :root {
   --acc: #7cf29a;
+  --acc-hover: #b6f9c8;
+  --acc-ink: #06140a;
+  --warn: #f2b66d;
+
+  --bg: #0a0c0f;
+  --bg-alt: #0c0f13;
+  --surface: #0f1318;
+  --surface-2: #12171d;
+
+  --line: #1c232c;
+  --line-2: #222b35;
+  --line-3: #2a3440;
+  --line-4: #3a4552;
+
+  --text: #e6edf3;
+  --text-2: #c9d3dd;
+  --text-3: #a9b4bf;
+  --text-4: #8e9ba8;
+  --text-5: #8a97a4;
+
+  --font-sans: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
-  background: #0a0c0f;
+  background: var(--bg);
 }
-* {
-  box-sizing: border-box;
+
+[id] {
+  scroll-margin-top: 80px;
 }
+
+main:focus {
+  outline: none;
+}
+
 a {
-  color: #7cf29a;
+  color: var(--acc);
   text-decoration: none;
 }
+
 a:hover {
-  color: #b6f9c8;
+  color: var(--acc-hover);
 }
-.cur {
-  display: inline-block;
-  width: 9px;
-  height: 18px;
-  background: #7cf29a;
-  vertical-align: -3px;
-  animation: blink 1s steps(1) infinite;
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
 }
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
+
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Acessibilidade
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-weight: 600;
+  border-radius: 8px;
+  transform: translateY(-200%);
+  transition: transform 0.15s;
+}
+
+.skip-link:focus {
+  transform: none;
+  color: var(--acc-ink);
+}
+
+/* ==========================================================================
+   Layout compartilhado
+   ========================================================================== */
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 48px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--acc);
+}
+
+.section-title {
+  margin-bottom: 40px;
+  font-size: clamp(30px, 7vw, 40px);
+  line-height: 1.15;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--line-3);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.btn:hover {
+  border-color: var(--acc);
+  color: var(--text);
+}
+
+.btn-primary {
+  padding: 0 24px;
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--acc-hover);
+  color: var(--acc-ink);
+}
+
+/* ==========================================================================
+   Efeitos compartilhados
+   ========================================================================== */
+
 .grid-bg {
   background-image:
     linear-gradient(#ffffff08 1px, transparent 1px),
     linear-gradient(90deg, #ffffff08 1px, transparent 1px);
   background-size: 48px 48px;
 }
-.syn {
-  stroke: var(--acc);
-  stroke-opacity: 0.09;
-  stroke-width: 1;
-  fill: none;
-}
-.flow {
-  stroke: var(--acc);
-  stroke-opacity: 0.75;
-  stroke-width: 1.5;
-  fill: none;
-  stroke-dasharray: 10 640;
-  stroke-linecap: round;
-  animation: flow 3.6s linear infinite;
-}
-@keyframes flow {
-  from {
-    stroke-dashoffset: 650;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.node {
-  fill: #0a0c0f;
-  stroke: var(--acc);
-  stroke-opacity: 0.4;
-  stroke-width: 1.5;
-  animation: pulse 3s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    stroke-opacity: 1;
-    fill: var(--acc);
-  }
-}
-.glow {
-  text-shadow: 0 0 28px color-mix(in srgb, var(--acc) 35%, transparent);
-}
-.scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 90px;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--acc) 9%, transparent),
-    transparent
-  );
-  animation: scan 5s linear infinite;
-}
-@keyframes scan {
-  from {
-    transform: translateY(-90px);
-  }
-  to {
-    transform: translateY(420px);
-  }
-}
+
 .dot {
   animation: dot 1.6s ease-in-out infinite;
 }
+
 @keyframes dot {
   50% {
     opacity: 0.25;
   }
 }
-.tick {
-  animation: tick 90s linear infinite;
+
+/* Botão "pausar animações": congela tudo dentro da página. */
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
 }
-#ticker:hover .tick {
-  animation-play-state: paused;
-}
-@keyframes tick {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.card {
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    transform 0.25s;
-}
-.card:hover {
-  border-color: var(--acc) !important;
-  box-shadow: 0 0 36px -10px var(--acc);
-  transform: translateY(-3px);
-}
-.step {
-  animation: step 5s linear infinite;
-}
-@keyframes step {
-  0%,
-  22%,
-  100% {
-    color: #8e9ba8;
-    text-shadow: none;
-  }
-  4%,
-  16% {
-    color: var(--acc);
-    text-shadow: 0 0 12px var(--acc);
-  }
-}
-.eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 4s infinite;
-}
-@keyframes blink {
-  0%,
-  91%,
-  100% {
-    transform: scaleY(1);
-  }
-  94% {
-    transform: scaleY(0.1);
-  }
-}
-.flame {
-  transform-box: fill-box;
-  transform-origin: top;
-  animation: flame 0.22s ease-in-out infinite alternate;
-}
-@keyframes flame {
-  to {
-    transform: scaleY(0.55);
-    opacity: 0.4;
-  }
-}
-.bob {
-  animation: bob 2.4s ease-in-out infinite;
-}
-@keyframes bob {
-  50% {
-    transform: translateY(-6px);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .cur,
-  .flow,
-  .node,
-  .scan,
-  .dot,
-  .step,
-  .eye,
-  .flame,
-  .bob {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dot {
     animation: none;
   }
-  .scan {
-    display: none;
-  }
-  .card:hover {
-    transform: none;
-  }
-}
-.chip {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: transparent;
-  color: #a9b4bf;
-  border: 1px solid #2a3440;
-}
-.chip:hover {
-  border-color: var(--acc);
-  color: #e6edf3;
-}
-.chip[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--acc) 12%, transparent);
-  color: var(--acc);
-  border-color: var(--acc);
-  box-shadow: 0 0 18px -6px var(--acc);
-}
-.bubble {
-  position: absolute;
-  top: 20px;
-  left: 74px;
-  white-space: nowrap;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: #e6edf3;
-  background: #0f1318;
-  border: 1px solid var(--acc);
-  border-radius: 8px;
-  padding: 5px 10px;
-  box-shadow: 0 0 18px -6px var(--acc);
-}
-.bubble.right {
-  left: auto;
-  right: 74px;
-}
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
-}
-.page {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  background: #0a0c0f;
-  color: #e6edf3;
-  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-}
-app-header {
-  display: contents;
 }

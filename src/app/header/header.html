@@ -1,63 +1,33 @@
-<header
-  style="
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: #0a0c0fe6;
-    border-bottom: 1px solid #1c232c;
-    backdrop-filter: blur(8px);
-  "
->
-  <nav
-    style="
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    "
-  >
-    <a href="#top" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #e6edf3"
-      >victor<span style="color: var(--acc)">.dev</span>_</a
-    >
-    <div
-      style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px"
-    >
-      <a href="#projetos" data-umami-event="nav-projects" style="color: #a9b4bf">{{
-        t().nav.projects
-      }}</a>
-      <a href="#stack" data-umami-event="nav-stack" style="color: #a9b4bf">{{ t().nav.stack }}</a>
-      <a href="#experiencia" data-umami-event="nav-experience" style="color: #a9b4bf">{{
-        t().nav.experience
-      }}</a>
-      <a href="#contato" data-umami-event="nav-contact" style="color: #a9b4bf">{{
-        t().nav.contact
-      }}</a>
+<a href="#conteudo" class="skip-link">{{ t().a11y.skip }}</a>
+
+<header class="header">
+  <nav class="nav" [attr.aria-label]="t().a11y.nav">
+    <a href="#top" class="nav-link logo">victor<span class="logo-accent">.dev</span>_</a>
+
+    <div class="nav-links">
+      <a href="#projetos" class="nav-link" data-umami-event="nav-projects">
+        {{ t().nav.projects }}
+      </a>
+      <a href="#stack" class="nav-link" data-umami-event="nav-stack">{{ t().nav.stack }}</a>
+      <a href="#experiencia" class="nav-link" data-umami-event="nav-experience">
+        {{ t().nav.experience }}
+      </a>
+      <a href="#contato" class="nav-link" data-umami-event="nav-contact">{{ t().nav.contact }}</a>
+
       <button
         type="button"
+        class="lang-toggle"
+        [title]="t().a11y.switchLang"
         (click)="i18n.toggle()"
         data-umami-event="switch-language"
-        [attr.data-umami-event-to]="i18n.lang() === 'pt' ? 'en' : 'pt'"
-        [attr.aria-label]="t().nav.switchTo"
-        [title]="t().nav.switchTo"
-        style="
-          display: inline-flex;
-          gap: 6px;
-          padding: 6px 12px;
-          background: transparent;
-          border: 1px solid #2a3440;
-          border-radius: 99px;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 13px;
-          cursor: pointer;
-        "
+        [attr.data-umami-event-to]="otherLang()"
       >
-        <span [style.color]="i18n.lang() === 'pt' ? 'var(--acc)' : '#6F7C89'">PT</span
-        ><span style="color: #3a4552">/</span
-        ><span [style.color]="i18n.lang() === 'en' ? 'var(--acc)' : '#6F7C89'">EN</span>
+        <span [class.active]="i18n.lang() === 'pt'">PT</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span [class.active]="i18n.lang() === 'en'">EN</span>
+        <span class="sr-only" [attr.lang]="otherLang() === 'en' ? 'en' : 'pt-BR'">
+          — {{ t().a11y.switchLang }}
+        </span>
       </button>
     </div>
   </nav>

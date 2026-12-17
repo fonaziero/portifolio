@@ -1,0 +1,76 @@
+/* Sem caixa própria: o <header> sticky fica preso ao contêiner da página. */
+:host {
+  display: contents;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #0a0c0fe6;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  font-size: 15px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-3);
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text);
+}
+
+.logo-accent {
+  color: var(--acc);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--line-3);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-4);
+  cursor: pointer;
+}
+
+.lang-toggle .active {
+  color: var(--acc);
+}
+
+.lang-sep {
+  color: var(--line-4);
+}

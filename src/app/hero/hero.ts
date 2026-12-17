@@ -9,7 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { I18n } from '../shared/i18n';
-import { prefersReducedMotion } from '../shared/motion';
+import { Motion, prefersReducedMotion } from '../shared/motion';
 
 interface NetLine {
   cls: 'syn' | 'flow';
@@ -66,11 +66,13 @@ function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
 @Component({
   selector: 'app-hero',
   templateUrl: './hero.html',
+  styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
   protected readonly network = buildNetwork();
   protected readonly t = inject(I18n).t;
+  private readonly motion = inject(Motion);
   protected readonly questions = computed(() => this.t().hero.questions);
 
   protected readonly picked = signal(0);
@@ -99,7 +101,7 @@ export class Hero {
   private type(): void {
     clearInterval(this.timer);
     const full = this.current().answer;
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || this.motion.paused()) {
       this.typed.set(full.length);
       return;
     }

@@ -1,8 +1,8 @@
-<div #root class="page">
+<div #root class="page" [class.paused]="motion.paused()">
   <app-robot-trail [root]="root" />
-  <div style="position: relative; z-index: 1">
+  <div class="page-content">
     <app-header />
-    <main>
+    <main id="conteudo" tabindex="-1">
       <app-hero />
       <app-ticker />
       <app-projects />

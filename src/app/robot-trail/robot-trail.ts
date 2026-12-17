@@ -48,6 +48,7 @@ const SMOOTHING = 0.1;
 @Component({
   selector: 'app-robot-trail',
   templateUrl: './robot-trail.html',
+  styleUrl: './robot-trail.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RobotTrail {

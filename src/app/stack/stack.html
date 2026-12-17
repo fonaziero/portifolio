@@ -1,25 +1,12 @@
-<section id="stack" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 48px">
-  <p
-    style="
-      margin: 0 0 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      color: var(--acc);
-    "
-  >
-    {{ t().stack.eyebrow }}
-  </p>
-  <h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15">{{ t().stack.title }}</h2>
-  <div
-    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px"
-  >
-    @for (g of t().stack.groups; track $index; let first = $first) {
-      <div
-        style="padding-top: 16px"
-        [style.border-top]="first ? '2px solid var(--acc)' : '2px solid #2A3440'"
-      >
-        <h3 style="margin: 0 0 8px; font-size: 18px">{{ g.title }}</h3>
-        <p style="margin: 0; color: #a9b4bf; font-size: 16px">{{ g.text }}</p>
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <p class="eyebrow">{{ t().stack.eyebrow }}</p>
+  <h2 id="stack-title" class="section-title">{{ t().stack.title }}</h2>
+
+  <div class="groups">
+    @for (group of t().stack.groups; track $index; let first = $first) {
+      <div class="group" [class.highlight]="first">
+        <h3 class="group-title">{{ group.title }}</h3>
+        <p class="group-text">{{ group.text }}</p>
       </div>
     }
   </div>

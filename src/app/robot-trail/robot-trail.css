@@ -1,0 +1,120 @@
+/* ---------- Trilha ---------- */
+
+.trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trail-base,
+.trail-lit {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.trail-base {
+  stroke: var(--line-3);
+  stroke-width: 2;
+  stroke-dasharray: 2 10;
+}
+
+/* Fica invisível até o componente medir o caminho e definir o dasharray. */
+.trail-lit {
+  stroke: var(--acc);
+  stroke-width: 2.5;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--acc));
+}
+
+/* ---------- Robô ---------- */
+
+.bot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bob {
+  position: relative;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.body {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--acc) 50%, transparent));
+}
+
+.eyes {
+  transition: transform 0.3s ease;
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: flame 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes flame {
+  to {
+    transform: scaleY(0.55);
+    opacity: 0.4;
+  }
+}
+
+.bubble {
+  position: absolute;
+  top: 20px;
+  left: 74px;
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--acc);
+  border-radius: 8px;
+  box-shadow: 0 0 18px -6px var(--acc);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.bubble.right {
+  left: auto;
+  right: 74px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .eye,
+  .flame {
+    animation: none;
+  }
+}

@@ -1,0 +1,24 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.group {
+  padding-top: 16px;
+  border-top: 2px solid var(--line-3);
+}
+
+.group.highlight {
+  border-top-color: var(--acc);
+}
+
+.group-title {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.group-text {
+  color: var(--text-3);
+  font-size: 16px;
+}

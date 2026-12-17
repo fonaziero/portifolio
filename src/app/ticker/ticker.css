@@ -1,0 +1,60 @@
+.ticker {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+
+.viewport {
+  overflow: hidden;
+  padding: 14px 0;
+}
+
+/* Rola sempre, inclusive com o mouse em cima; só o botão ao lado pausa. */
+.track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-5);
+  white-space: nowrap;
+  animation: tick 90s linear infinite;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.token {
+  padding-right: 36px;
+}
+
+.token-mark {
+  color: var(--acc);
+}
+
+.motion-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, transparent, var(--bg-alt) 35%);
+  border: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  letter-spacing: -2px;
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  color: var(--acc);
+}
+
+.motion-toggle:focus-visible {
+  outline-offset: -4px;
+}

@@ -1,21 +1,21 @@
-<div
-  id="ticker"
-  aria-hidden="true"
-  style="overflow: hidden; border-bottom: 1px solid #1c232c; padding: 14px 0; background: #0c0f13"
->
-  <div
-    class="tick"
-    style="
-      display: flex;
-      width: max-content;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: #6f7c89;
-      white-space: nowrap;
-    "
-  >
-    @for (token of tokens; track $index) {
-      <span style="padding-right: 36px"><span style="color: var(--acc)">▸</span> {{ token }}</span>
-    }
+<div id="ticker" class="ticker">
+  <div class="viewport" aria-hidden="true">
+    <div class="track">
+      @for (token of tokens; track $index) {
+        <span class="token"><span class="token-mark">▸</span> {{ token }}</span>
+      }
+    </div>
   </div>
+
+  <button
+    type="button"
+    class="motion-toggle"
+    [attr.aria-label]="t().a11y.pause"
+    [attr.aria-pressed]="motion.paused()"
+    [title]="motion.paused() ? t().a11y.play : t().a11y.pause"
+    (click)="motion.toggle()"
+    data-umami-event="toggle-animations"
+  >
+    <span aria-hidden="true">{{ motion.paused() ? '▶' : '❚❚' }}</span>
+  </button>
 </div>
