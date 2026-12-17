@@ -62,7 +62,23 @@ export interface Content {
     education: Item[];
   };
   testimonials: { eyebrow: string; title: string; more: string; items: Testimonial[] };
-  contact: { eyebrow: string; title: string; text: string; footer: string };
+  contact: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    footer: string;
+    form: {
+      name: string;
+      email: string;
+      message: string;
+      send: string;
+      sending: string;
+      sent: string;
+      error: string;
+      limited: string;
+      subject: string;
+    };
+  };
   robot: string[];
   a11y: {
     skip: string;
@@ -222,6 +238,18 @@ const PT: Content = {
     title: 'Bora construir algo juntos?',
     text: 'Aberto a vagas remotas, híbridas em São Paulo e oportunidades internacionais com relocation. Moro em Santo André, SP.',
     footer: 'feito com código e um pouco de IA',
+    form: {
+      name: 'Seu nome',
+      email: 'Seu e-mail',
+      message: 'Mensagem',
+      send: 'Enviar mensagem',
+      sending: 'Enviando…',
+      sent: 'Mensagem enviada! Respondo em breve.',
+      error: 'Não foi possível enviar agora. Tente de novo ou fale comigo pelo LinkedIn.',
+      limited:
+        'Você já me mandou mensagens hoje — obrigado! Vou responder em breve. Se for urgente, fale comigo pelo LinkedIn.',
+      subject: 'Nova mensagem pelo portfólio',
+    },
   },
   robot: [
     'oi! sou o bot do Victor — role ↓',
@@ -388,6 +416,18 @@ const EN: Content = {
     title: "Let's build something together?",
     text: 'Open to remote roles, hybrid in São Paulo and international opportunities with relocation. Based in Santo André, Brazil.',
     footer: 'made with code and a bit of AI',
+    form: {
+      name: 'Your name',
+      email: 'Your email',
+      message: 'Message',
+      send: 'Send message',
+      sending: 'Sending…',
+      sent: "Message sent! I'll get back to you soon.",
+      error: "Couldn't send it right now. Please try again or reach me on LinkedIn.",
+      limited:
+        "You've already sent me messages today — thanks! I'll reply soon. If it's urgent, reach me on LinkedIn.",
+      subject: 'New message from the portfolio (EN)',
+    },
   },
   robot: [
     "hi! I'm Victor's bot — scroll ↓",
