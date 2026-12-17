@@ -62,6 +62,14 @@ export interface Content {
     inProgress: string;
     presettle: string;
     steps: string[];
+    /** Cartão que explica o próprio victor.ai, o RAG do terminal. */
+    ai: Item & {
+      tag: string;
+      /** Rótulo do diagrama para leitores de tela. */
+      flow: string;
+      steps: string[];
+      stats: { value: string; label: string }[];
+    };
     rag: Item & { tag: string };
     triage: Item & { tag: string };
     cicd: Item;
@@ -184,6 +192,25 @@ const PT: Content = {
       'decisão: liberar / revisar / bloquear',
       'liquidação',
     ],
+    ai: {
+      tag: 'IA · RAG · este site',
+      title: 'Como o victor.ai funciona',
+      text: 'O terminal lá em cima é um RAG de verdade, rodando num Cloudflare Worker. A pergunta vira um embedding, busca os trechos mais parecidos do meu currículo e o Gemini responde só com eles. As fontes citadas são conferidas no servidor e um conjunto de perguntas fixas roda contra a versão publicada para pegar alucinações.',
+      flow: 'Fluxo do victor.ai',
+      steps: [
+        'pergunta',
+        'embedding (bge-m3)',
+        'busca: 5 trechos mais parecidos',
+        'Gemini responde só com o contexto',
+        'fontes conferidas + humor do robô',
+      ],
+      stats: [
+        { value: '~1,5 s', label: 'por resposta' },
+        { value: '15/15', label: 'na avaliação' },
+        { value: '6/min', label: 'limite por pessoa' },
+        { value: 'R$ 0', label: 'de infraestrutura' },
+      ],
+    },
     rag: {
       tag: 'IA · RAG',
       title: 'Chatbot de saúde com RAG',
@@ -376,6 +403,25 @@ const EN: Content = {
       'decision: release / review / block',
       'settlement',
     ],
+    ai: {
+      tag: 'AI · RAG · this site',
+      title: 'How victor.ai works',
+      text: 'The terminal up top is a real RAG running on a Cloudflare Worker. The question becomes an embedding, pulls the most similar chunks of my résumé, and Gemini answers using only them. Cited sources are checked on the server, and a fixed set of questions runs against the live version to catch hallucinations.',
+      flow: 'victor.ai flow',
+      steps: [
+        'question',
+        'embedding (bge-m3)',
+        'search: top 5 chunks',
+        'Gemini answers from context only',
+        'sources checked + robot mood',
+      ],
+      stats: [
+        { value: '~1.5 s', label: 'per answer' },
+        { value: '15/15', label: 'on the eval set' },
+        { value: '6/min', label: 'limit per person' },
+        { value: '$0', label: 'infrastructure' },
+      ],
+    },
     rag: {
       tag: 'AI · RAG',
       title: 'Healthcare chatbot with RAG',

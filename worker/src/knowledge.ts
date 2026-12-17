@@ -108,7 +108,10 @@ vida em SP (CPTM, calor, preços) de forma automática, com n8n, LLM e redes soc
     text: `Este portfólio foi feito pelo Victor em Angular 22 (signals, zoneless, pré-renderização em PT e
 EN), publicado no GitHub Pages com testes e Lighthouse no CI. O terminal "victor.ai" é um RAG de
 verdade: a pergunta vira um embedding (Workers AI, bge-m3), busca os trechos mais parecidos desta base
-e o Gemini responde só com eles, rodando num Cloudflare Worker.`,
+e o Gemini responde só com eles, rodando num Cloudflare Worker. As fontes citadas são conferidas no
+servidor, um conjunto de 15 perguntas fixas roda contra a versão publicada para pegar alucinações, e
+um Durable Object limita a 6 perguntas por minuto por pessoa. Responde em cerca de 1,5 segundo, sem
+custo de infraestrutura. O código está na pasta worker do repositório do portfólio no GitHub.`,
   },
   {
     id: 'competencias',

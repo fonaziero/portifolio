@@ -31,6 +31,39 @@
       </ol>
     </article>
 
+    <article class="card featured ai">
+      <ol class="flow" [attr.aria-label]="t().projects.ai.flow">
+        @for (step of t().projects.ai.steps; track $index; let first = $first, last = $last) {
+          <li class="step" [class.substep]="!first && !last" [style.animation-delay]="$index + 's'">
+            <span class="step-mark" aria-hidden="true">{{ first ? '$' : last ? '✓' : '→' }}</span>
+            {{ step }}
+          </li>
+        }
+      </ol>
+
+      <div class="featured-info">
+        <span class="card-tag">{{ t().projects.ai.tag }}</span>
+        <h3 class="featured-title">{{ t().projects.ai.title }}</h3>
+        <p class="card-text">{{ t().projects.ai.text }}</p>
+        <dl class="stats">
+          @for (stat of t().projects.ai.stats; track stat.label) {
+            <div class="stat">
+              <dt>{{ stat.label }}</dt>
+              <dd>{{ stat.value }}</dd>
+            </div>
+          }
+        </dl>
+        <p class="meta">Cloudflare Workers · Workers AI · Gemini · Durable Objects · D1</p>
+        <a
+          href="https://github.com/fonaziero/portifolio/tree/main/worker"
+          class="repo-link"
+          data-umami-event="victor-ai-repo"
+        >
+          github.com/fonaziero/portifolio/worker →
+        </a>
+      </div>
+    </article>
+
     <article class="card">
       <span class="card-tag">{{ t().projects.rag.tag }}</span>
       <h3 class="card-title">{{ t().projects.rag.title }}</h3>
