@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "victor-ai",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  // Endereço público: https://victor-ai.victorcarnevale.workers.dev (sem URLs de preview por versão).
+  "workers_dev": true,
+  "preview_urls": false,
+  // Embeddings da busca semântica (gratuito dentro da cota diária do Workers AI).
+  "ai": { "binding": "AI" },
+  // No máximo 6 perguntas por minuto por IP.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } },
+  ],
+  "vars": {
+    "GEMINI_MODEL": "gemini-flash-lite-latest",
+    "ALLOWED_ORIGINS": "https://fonaziero.github.io,http://localhost:4200",
+  },
+  "observability": { "enabled": true },
+  // A chave do Gemini é um segredo, fora deste arquivo: npx wrangler secret put GEMINI_API_KEY
+}

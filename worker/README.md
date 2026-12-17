@@ -1,0 +1,30 @@
+# victor.ai — RAG do portfólio
+
+Cloudflare Worker que responde às perguntas livres do terminal do topo do site.
+
+1. A pergunta vira um embedding (`@cf/baai/bge-m3`, Workers AI).
+2. O Worker compara com os embeddings dos trechos de [src/knowledge.ts](src/knowledge.ts) e pega os 4 mais parecidos.
+3. O Gemini responde usando só esses trechos, diz quais usou e classifica o tom da pergunta (`happy`, `confused` ou `angry`). O robô que espia por trás do terminal reage a essa classificação.
+4. O Worker confere as fontes citadas contra o texto da resposta antes de mostrá-las: o modelo às vezes cita errado.
+
+A chave do Gemini fica como segredo no Cloudflare, nunca no site. Cada IP pode fazer no máximo 6 perguntas por minuto, e só o site (e `localhost:4200`) pode chamar a API.
+
+## Publicar
+
+```bash
+cd worker
+npm install
+npx wrangler login                     # abre o navegador para entrar na conta Cloudflare
+npx wrangler secret put GEMINI_API_KEY # cole a chave criada em https://aistudio.google.com/apikey
+npx wrangler deploy                    # mostra o endereço, ex.: https://victor-ai.<conta>.workers.dev
+```
+
+Depois, cole o endereço em `ASK_ENDPOINT`, em [src/app/shared/site.ts](../src/app/shared/site.ts). Enquanto ele estiver vazio, o campo de pergunta livre não aparece.
+
+## Manter
+
+- **Base de conhecimento:** ao mudar o currículo ou o site, atualize [src/knowledge.ts](src/knowledge.ts). Só informação pública: nada de telefone, e-mail ou endereço (há um teste que confere).
+- **Modelo:** `GEMINI_MODEL` em [wrangler.jsonc](wrangler.jsonc). O padrão `gemini-flash-lite-latest` acompanha o Flash-Lite mais recente: responde em cerca de 1 s. O Flash completo (`gemini-flash-latest`) chegou a levar mais de 40 s nos testes.
+- **Testar localmente:** `npm run dev`. O Workers AI roda na conta Cloudflare, então precisa do login. Para a chave, crie `worker/.dev.vars` com `GEMINI_API_KEY=...`; esse arquivo é ignorado pelo git.
+- **Testes:** `npm run test:worker`, na raiz do projeto.
+- **Logs:** painel da Cloudflare, em Workers & Pages › victor-ai › Logs.

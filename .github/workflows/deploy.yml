@@ -29,6 +29,8 @@ jobs:
         run: npm run format:check
       - name: Testes
         run: npx ng test --watch=false
+      - name: Testes do Worker (victor.ai)
+        run: npm run test:worker
 
   lighthouse:
     runs-on: ubuntu-latest

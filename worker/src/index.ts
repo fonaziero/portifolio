@@ -1,0 +1,139 @@
+/**
+ * API do terminal "victor.ai": recebe uma pergunta, busca os trechos mais parecidos da base de
+ * conhecimento (embeddings no Workers AI) e pede ao Gemini uma resposta baseada só neles.
+ *
+ * POST /  { question, lang }  ->  { answer, sources: [{ id, title }], mood }
+ * Erros:  400 invalid · 403 origin · 429 limited · 502 failed
+ */
+import { KNOWLEDGE, type Chunk } from './knowledge';
+import { parseReply, parseRequest, systemPrompt, topK, type Lang, type Scored } from './rag';
+
+export interface Env {
+  AI: { run(model: string, input: { text: string[] }): Promise<unknown> };
+  LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  GEMINI_API_KEY: string;
+  GEMINI_MODEL: string;
+  /** Origens que podem chamar a API, separadas por vírgula. */
+  ALLOWED_ORIGINS: string;
+}
+
+const EMBEDDING_MODEL = '@cf/baai/bge-m3';
+const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const origin = request.headers.get('Origin') ?? '';
+    const allowed = env.ALLOWED_ORIGINS.split(',').map((o) => o.trim());
+    if (!allowed.includes(origin)) return json({ error: 'origin' }, 403);
+    const cors = corsHeaders(origin);
+
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    if (request.method !== 'POST') return json({ error: 'invalid' }, 405, cors);
+
+    // Limite por IP (binding de rate limit da Cloudflare): protege a cota gratuita do Gemini.
+    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    if (!(await env.LIMITER.limit({ key: ip })).success) {
+      return json({ error: 'limited' }, 429, cors);
+    }
+
+    const input = parseRequest(await request.json().catch(() => null));
+    if (!input) return json({ error: 'invalid' }, 400, cors);
+
+    try {
+      const context = await retrieve(env, input.question);
+      const text = await generate(env, input.question, context, input.lang);
+      const { answer, sources, mood } = parseReply(text, context, input.lang);
+      if (!answer) throw new Error('Resposta vazia depois de separar as fontes');
+      return json({ answer, sources, mood }, 200, cors);
+    } catch (error) {
+      console.error(error);
+      return json({ error: 'failed' }, 502, cors);
+    }
+  },
+};
+
+/** Busca semântica: embedding da pergunta comparado com o de cada trecho da base. */
+export async function retrieve(env: Env, question: string, chunks = KNOWLEDGE): Promise<Scored[]> {
+  const [vectors, [query]] = await Promise.all([indexFor(env, chunks), embed(env, [question])]);
+  return topK(query, chunks, vectors);
+}
+
+// Os embeddings da base são calculados uma vez por instância do Worker e reaproveitados.
+const indexes = new WeakMap<Chunk[], Promise<number[][]>>();
+
+function indexFor(env: Env, chunks: Chunk[]): Promise<number[][]> {
+  let index = indexes.get(chunks);
+  if (!index) {
+    index = embed(
+      env,
+      chunks.map((c) => `${c.title.pt}\n${c.text}`),
+    );
+    indexes.set(chunks, index);
+    // Se falhar, tenta de novo na próxima pergunta.
+    index.catch(() => indexes.delete(chunks));
+  }
+  return index;
+}
+
+async function embed(env: Env, text: string[]): Promise<number[][]> {
+  const result = (await env.AI.run(EMBEDDING_MODEL, { text })) as {
+    data?: number[][];
+    response?: number[][];
+  };
+  const vectors = result.data ?? result.response;
+  if (!Array.isArray(vectors) || vectors.length !== text.length) {
+    throw new Error('Resposta inesperada do modelo de embeddings');
+  }
+  return vectors;
+}
+
+/** Erros passageiros do Gemini (sobrecarga, cota por minuto): vale tentar de novo uma vez. */
+const RETRY_STATUS = new Set([429, 500, 503]);
+const RETRY_DELAY_MS = 600;
+
+async function generate(env: Env, question: string, context: Scored[], lang: Lang) {
+  const call = () =>
+    fetch(`${GEMINI_URL}/${env.GEMINI_MODEL}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt(context, lang) }] },
+        contents: [{ role: 'user', parts: [{ text: question }] }],
+        generationConfig: { temperature: 0.2, maxOutputTokens: 1024 },
+      }),
+    });
+
+  let response = await call();
+  if (RETRY_STATUS.has(response.status)) {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    response = await call();
+  }
+  if (!response.ok) throw new Error(`Gemini ${response.status}: ${await response.text()}`);
+
+  const data = (await response.json()) as {
+    candidates?: { content?: { parts?: { text?: string }[] } }[];
+  };
+  const answer = (data.candidates?.[0]?.content?.parts ?? [])
+    .map((p) => p.text ?? '')
+    .join('')
+    .trim();
+  if (!answer) throw new Error('Gemini não devolveu texto');
+  return answer;
+}
+
+function corsHeaders(origin: string): Record<string, string> {
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+}
+
+function json(body: unknown, status: number, headers: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...headers, 'Content-Type': 'application/json' },
+  });
+}
