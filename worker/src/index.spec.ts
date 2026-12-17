@@ -9,6 +9,21 @@ function fakeVector(text: string): number[] {
   return KNOWLEDGE.map((c) => (text.toLowerCase().includes(c.id) ? 1 : 0.01));
 }
 
+/** Contadores falsos: \`allow\` recebe o nome do contador para cada teste decidir. */
+function fakeLimits(allow: (name: string) => boolean = () => true) {
+  const calls: string[] = [];
+  return {
+    calls,
+    idFromName: (name: string) => name,
+    get: (name: unknown) => ({
+      allow: async () => {
+        calls.push(name as string);
+        return allow(name as string);
+      },
+    }),
+  };
+}
+
 function makeEnv(overrides: Partial<Env> = {}): Env {
   return {
     AI: {
@@ -16,7 +31,7 @@ function makeEnv(overrides: Partial<Env> = {}): Env {
         data: text.map(fakeVector),
       })),
     },
-    LIMITER: { limit: vi.fn(async () => ({ success: true })) },
+    LIMITS: fakeLimits(),
     GEMINI_API_KEY: 'test-key',
     GEMINI_MODEL: 'gemini-test',
     ALLOWED_ORIGINS: `${ORIGIN}, http://localhost:4200`,
@@ -100,11 +115,26 @@ describe('worker', () => {
 
   it('aplica o limite por IP', async () => {
     const gemini = mockGemini();
-    const env = makeEnv({ LIMITER: { limit: vi.fn(async () => ({ success: false })) } });
-    const res = await worker.fetch(ask({ question: 'oi?' }), env);
+    const limits = fakeLimits((name) => name !== 'ip:1.2.3.4');
+    const res = await worker.fetch(ask({ question: 'oi?' }), makeEnv({ LIMITS: limits }));
     expect(res.status).toBe(429);
     expect(await res.json()).toEqual({ error: 'limited' });
     expect(gemini).not.toHaveBeenCalled();
+  });
+
+  it('aplica o teto global, somando todos os visitantes', async () => {
+    const gemini = mockGemini();
+    const limits = fakeLimits((name) => name !== 'global');
+    const res = await worker.fetch(ask({ question: 'oi?' }), makeEnv({ LIMITS: limits }));
+    expect(res.status).toBe(429);
+    expect(limits.calls).toEqual(['ip:1.2.3.4', 'global']);
+    expect(gemini).not.toHaveBeenCalled();
+  });
+
+  it('não gasta o teto global com requisições inválidas', async () => {
+    const limits = fakeLimits();
+    await worker.fetch(ask({ question: 'x'.repeat(400) }), makeEnv({ LIMITS: limits }));
+    expect(limits.calls).toEqual(['ip:1.2.3.4']);
   });
 
   it('rejeita perguntas inválidas', async () => {

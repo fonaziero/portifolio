@@ -7,7 +7,14 @@ Cloudflare Worker que responde às perguntas livres do terminal do topo do site.
 3. O Gemini responde usando só esses trechos, diz quais usou e classifica o tom da pergunta (`happy`, `confused` ou `angry`). O robô que espia por trás do terminal reage a essa classificação.
 4. O Worker confere as fontes citadas contra o texto da resposta antes de mostrá-las: o modelo às vezes cita errado.
 
-A chave do Gemini fica como segredo no Cloudflare, nunca no site. Cada IP pode fazer no máximo 6 perguntas por minuto, e só o site (e `localhost:4200`) pode chamar a API.
+A chave do Gemini fica como segredo no Cloudflare, nunca no site. Só o site (e `localhost:4200`) pode chamar a API pelo navegador.
+
+Limites (Durable Object `RateLimiter`, contagem exata):
+
+- 6 perguntas por minuto por IP;
+- 30 por minuto e 500 por dia no total, somando todos os visitantes. Num ataque com muitos IPs, o pior caso é o terminal parar de responder até o dia seguinte, sem custo. As perguntas prontas continuam funcionando.
+
+Não ative faturamento no projeto do Google AI Studio: sem faturamento, estourar a cota do Gemini só gera erro, nunca cobrança.
 
 ## Publicar
 

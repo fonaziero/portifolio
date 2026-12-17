@@ -6,16 +6,29 @@
  * Erros:  400 invalid · 403 origin · 429 limited · 502 failed
  */
 import { KNOWLEDGE, type Chunk } from './knowledge';
+import type { RateLimiter } from './limiter';
 import { parseReply, parseRequest, systemPrompt, topK, type Lang, type Scored } from './rag';
 
 export interface Env {
   AI: { run(model: string, input: { text: string[] }): Promise<unknown> };
-  LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  /** Contadores de uso (Durable Object): um por IP e um global. */
+  LIMITS: {
+    idFromName(name: string): unknown;
+    get(id: unknown): Pick<RateLimiter, 'allow'>;
+  };
   GEMINI_API_KEY: string;
   GEMINI_MODEL: string;
   /** Origens que podem chamar a API, separadas por vírgula. */
   ALLOWED_ORIGINS: string;
 }
+
+/** Por IP: no máximo 6 perguntas por minuto. */
+const PER_IP = { limit: 6, windowMs: 60_000 };
+/**
+ * Teto do servidor inteiro, somando todos os visitantes. Num ataque com muitos IPs, é o que segura
+ * as cotas gratuitas do Gemini e do Workers AI; um portfólio nunca chega perto disso.
+ */
+const GLOBAL = { limit: 30, windowMs: 60_000, daily: 500 };
 
 const EMBEDDING_MODEL = '@cf/baai/bge-m3';
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -30,14 +43,18 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method !== 'POST') return json({ error: 'invalid' }, 405, cors);
 
-    // Limite por IP (binding de rate limit da Cloudflare): protege a cota gratuita do Gemini.
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    if (!(await env.LIMITER.limit({ key: ip })).success) {
+    if (!(await limiter(env, `ip:${ip}`).allow(PER_IP.limit, PER_IP.windowMs))) {
       return json({ error: 'limited' }, 429, cors);
     }
 
     const input = parseRequest(await request.json().catch(() => null));
     if (!input) return json({ error: 'invalid' }, 400, cors);
+
+    // Teto global, conferido só para perguntas válidas: lixo não gasta a cota de todo mundo.
+    if (!(await limiter(env, 'global').allow(GLOBAL.limit, GLOBAL.windowMs, GLOBAL.daily))) {
+      return json({ error: 'limited' }, 429, cors);
+    }
 
     try {
       const context = await retrieve(env, input.question);
@@ -51,6 +68,13 @@ export default {
     }
   },
 };
+
+/** O Durable Object passa a existir na Cloudflare por causa deste export. */
+export { RateLimiter } from './limiter';
+
+function limiter(env: Env, name: string) {
+  return env.LIMITS.get(env.LIMITS.idFromName(name));
+}
 
 /** Busca semântica: embedding da pergunta comparado com o de cada trecho da base. */
 export async function retrieve(env: Env, question: string, chunks = KNOWLEDGE): Promise<Scored[]> {
