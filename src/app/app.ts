@@ -1,25 +1,44 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
 import { Contact } from './contact/contact';
 import { Experience } from './experience/experience';
 import { Header } from './header/header';
 import { Hero } from './hero/hero';
 import { Projects } from './projects/projects';
 import { RobotTrail } from './robot-trail/robot-trail';
+import { SeasonSky } from './season/season-sky';
 import { Motion, prefersReducedMotion } from './shared/motion';
+import { Season } from './shared/season';
 import { Stack } from './stack/stack';
 import { Testimonials } from './testimonials/testimonials';
 import { Ticker } from './ticker/ticker';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Hero, Ticker, Projects, Stack, Experience, Testimonials, Contact, RobotTrail],
+  imports: [
+    Header,
+    Hero,
+    Ticker,
+    Projects,
+    Stack,
+    Experience,
+    Testimonials,
+    Contact,
+    RobotTrail,
+    SeasonSky,
+  ],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
   protected readonly motion = inject(Motion);
   private readonly document = inject(DOCUMENT);
+
+  constructor() {
+    // A data comemorativa é a de quem visita, não a do build: decide depois da hidratação.
+    const season = inject(Season);
+    afterNextRender(() => season.detect());
+  }
 
   /**
    * Links internos (`#projetos`, `#conteudo`…) rolam dentro da página atual. Sem isso, o

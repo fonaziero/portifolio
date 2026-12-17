@@ -1,0 +1,109 @@
+.garland {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 18px;
+  display: flex;
+  justify-content: space-around;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Luzinhas de Natal ---------- */
+
+[data-kind='lights'] {
+  justify-content: flex-start;
+  /* O fio: uma onda que se repete. */
+  background: radial-gradient(
+      ellipse 24px 8px at 50% -2px,
+      transparent 92%,
+      #2f3b47 94%,
+      #2f3b47 100%,
+      transparent 102%
+    )
+    0 0 / 48px 12px repeat-x;
+}
+
+[data-kind='lights'] .item {
+  flex: none;
+  width: 6px;
+  height: 9px;
+  margin: 5px 21px 0;
+  border-radius: 3px 3px 4px 4px;
+  animation: twinkle 2.1s ease-in-out infinite;
+}
+
+[data-kind='lights'] [data-tone='0'] {
+  background: #ff5c5c;
+  box-shadow: 0 0 8px #ff5c5c;
+}
+
+[data-kind='lights'] [data-tone='1'] {
+  background: #7cf29a;
+  box-shadow: 0 0 8px #7cf29a;
+}
+
+[data-kind='lights'] [data-tone='2'] {
+  background: #ffd166;
+  box-shadow: 0 0 8px #ffd166;
+}
+
+[data-kind='lights'] [data-tone='3'] {
+  background: #6cb8ff;
+  box-shadow: 0 0 8px #6cb8ff;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Bandeirinhas de São João ---------- */
+
+[data-kind='flags'] {
+  border-top: 1px solid #6b5a3e;
+}
+
+[data-kind='flags'] .item {
+  flex: none;
+  width: 16px;
+  height: 17px;
+  margin: 0 5px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  transform-origin: top center;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+
+[data-kind='flags'] [data-tone='0'] {
+  background: #e5484d;
+}
+
+[data-kind='flags'] [data-tone='1'] {
+  background: #ffd166;
+}
+
+[data-kind='flags'] [data-tone='2'] {
+  background: #3fb6ff;
+}
+
+[data-kind='flags'] [data-tone='3'] {
+  background: #7cf29a;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none !important;
+  }
+}

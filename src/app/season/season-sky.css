@@ -1,0 +1,252 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.p {
+  position: absolute;
+  top: -12px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 105vh, 0) rotate(540deg);
+  }
+}
+
+/* ---------- Neve ---------- */
+
+[data-kind='snow'] .p {
+  border-radius: 50%;
+  background: #eef4ff;
+  opacity: 0.55;
+  filter: blur(0.4px);
+}
+
+[data-kind='snow'] .p[data-tone='0'] {
+  opacity: 0.85;
+}
+
+/* ---------- Confete ---------- */
+
+[data-kind='confetti'] .p {
+  height: calc(var(--size) * 0.45);
+  border-radius: 1px;
+  opacity: 0.8;
+}
+
+[data-season='carnaval'] .p[data-tone='0'] {
+  background: #a855f7;
+}
+
+[data-season='carnaval'] .p[data-tone='1'] {
+  background: #22d3ee;
+}
+
+[data-season='carnaval'] .p[data-tone='2'] {
+  background: #facc15;
+}
+
+[data-season='carnaval'] .p[data-tone='3'] {
+  background: #f472b6;
+}
+
+/* ---------- Morcegos: atravessam a tela devagar, batendo as asas ---------- */
+
+[data-kind='bat'] .p {
+  top: var(--top);
+  left: 0;
+  height: calc(var(--size) / 2);
+  animation: fly var(--duration) ease-in-out var(--delay) infinite;
+}
+
+[data-kind='bat'] .p:nth-child(even) {
+  animation-direction: reverse;
+}
+
+[data-kind='bat'] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #1b1426;
+  stroke: #ff9b3d;
+  stroke-width: 0.6;
+  opacity: 0.85;
+  animation: flap 0.35s ease-in-out infinite alternate;
+  transform-origin: center 40%;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate3d(-60px, 0, 0);
+  }
+  25% {
+    transform: translate3d(25vw, calc(var(--drift) * 0.5), 0);
+  }
+  50% {
+    transform: translate3d(50vw, 0, 0);
+  }
+  75% {
+    transform: translate3d(75vw, calc(var(--drift) * -0.5), 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 60px), 0, 0);
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+
+/* ---------- Fogos de Ano-Novo: estouram, se abrem e somem ---------- */
+
+[data-kind='firework'] .p {
+  top: var(--top);
+  width: 0;
+  height: 0;
+  animation: none;
+}
+
+.spark {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--spark));
+  box-shadow: 0 0 6px var(--spark);
+  opacity: 0;
+  transform-origin: 0 50%;
+  animation: burst var(--duration) ease-out var(--delay) infinite;
+}
+
+[data-tone='0'] {
+  --spark: #f5cf6b;
+}
+
+[data-tone='1'] {
+  --spark: #ff7a8a;
+}
+
+[data-tone='2'] {
+  --spark: #7cc8ff;
+}
+
+[data-tone='3'] {
+  --spark: #e6edf3;
+}
+
+/* A explosão ocupa o começo do ciclo; o resto é a pausa até o próximo estouro. */
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0) scaleX(0.3);
+  }
+  4% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.9;
+    transform: rotate(var(--angle)) translateX(var(--size)) scaleX(1);
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(calc(var(--size) * 1.12)) translateY(8px) scaleX(0.6);
+  }
+}
+
+/* ---------- Ovos de Páscoa: descem devagar, balançando ---------- */
+
+[data-kind='egg'] .p {
+  height: calc(var(--size) * 1.3);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0.85;
+  animation-name: drop;
+  background:
+    linear-gradient(transparent 38%, var(--band) 38%, var(--band) 52%, transparent 52%),
+    var(--shell);
+}
+
+[data-kind='egg'] [data-tone='0'] {
+  --shell: #f9a8d4;
+  --band: #fff4cf;
+}
+
+[data-kind='egg'] [data-tone='1'] {
+  --shell: #93c5fd;
+  --band: #f9a8d4;
+}
+
+[data-kind='egg'] [data-tone='2'] {
+  --shell: #fde68a;
+  --band: #86efac;
+}
+
+[data-kind='egg'] [data-tone='3'] {
+  --shell: #c4b5fd;
+  --band: #fde68a;
+}
+
+@keyframes drop {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(-18deg);
+  }
+  25% {
+    transform: translate3d(calc(var(--drift) * 0.25), 26vh, 0) rotate(18deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift) * 0.5), 52vh, 0) rotate(-18deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift) * 0.75), 78vh, 0) rotate(18deg);
+  }
+  100% {
+    transform: translate3d(var(--drift), 105vh, 0) rotate(-18deg);
+  }
+}
+
+/* Celular: menos partículas. */
+@media (max-width: 640px) {
+  .p:nth-child(n + 15) {
+    display: none;
+  }
+}
+
+/*
+ * Quem pediu menos movimento (inclusive com os efeitos de animação do Windows desligados) não vê
+ * nada caindo nem atravessando a tela: as peças ficam paradas, espalhadas pela página inteira e
+ * rolando junto com ela, sempre nas bordas, longe do texto. Os fogos continuam estourando, mas
+ * no lugar deles na página. O botão de pausar animações para tudo.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .sky {
+    position: absolute;
+  }
+
+  .p,
+  [data-kind='bat'] svg {
+    animation: none;
+  }
+
+  .p,
+  [data-kind='bat'] .p,
+  [data-kind='firework'] .p {
+    top: var(--still-top);
+    left: var(--still-left);
+    transform: none;
+  }
+}

@@ -1,0 +1,11 @@
+@if (kind(); as kind) {
+  <div class="garland" [attr.data-kind]="kind">
+    @for (tone of items; track $index) {
+      <span
+        class="item"
+        [attr.data-tone]="tone"
+        [style.animation-delay]="($index % 7) * 0.3 + 's'"
+      ></span>
+    }
+  </div>
+}

@@ -1,0 +1,30 @@
+@if (kind(); as kind) {
+  <div class="sky" [attr.data-kind]="kind" [attr.data-season]="palette()">
+    @for (p of particles(); track $index) {
+      <span
+        class="p"
+        [attr.data-tone]="p.tone"
+        [style.--left]="p.left"
+        [style.--still-left]="p.stillLeft"
+        [style.--still-top]="p.stillTop"
+        [style.--top]="p.top"
+        [style.--size]="p.size"
+        [style.--drift]="p.drift"
+        [style.--delay]="p.delay"
+        [style.--duration]="p.duration"
+      >
+        @if (kind === 'bat') {
+          <svg viewBox="0 0 24 12">
+            <path
+              d="M12 4C10 1 7 1 5 3C4 1 2 1 0 2C2 3 3 6 3 8C5 6 8 7 9 9C10 7 11 7 12 8C13 7 14 7 15 9C16 7 19 6 21 8C21 6 22 3 24 2C22 1 20 1 19 3C17 1 14 1 12 4Z"
+            />
+          </svg>
+        } @else if (kind === 'firework') {
+          @for (angle of sparks; track angle) {
+            <i class="spark" [style.--angle]="angle"></i>
+          }
+        }
+      </span>
+    }
+  </div>
+}
