@@ -8,6 +8,8 @@ import { I18n } from '../shared/i18n';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
-  protected readonly t = inject(I18n).t;
+  private readonly i18n = inject(I18n);
+  protected readonly t = this.i18n.t;
+  protected readonly lang = this.i18n.lang;
   protected readonly year = new Date().getFullYear();
 }

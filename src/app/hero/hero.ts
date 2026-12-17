@@ -73,7 +73,9 @@ function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
 })
 export class Hero {
   protected readonly network = buildNetwork();
-  protected readonly t = inject(I18n).t;
+  private readonly i18n = inject(I18n);
+  protected readonly t = this.i18n.t;
+  protected readonly lang = this.i18n.lang;
   private readonly motion = inject(Motion);
   protected readonly questions = computed(() => this.t().hero.questions);
 

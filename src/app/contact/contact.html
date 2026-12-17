@@ -6,6 +6,15 @@
 
     <div class="actions">
       <a
+        class="btn btn-primary"
+        [href]="t().cv.file"
+        download
+        data-umami-event="download-cv"
+        [attr.data-umami-event-lang]="lang()"
+      >
+        <span aria-hidden="true">↓</span> {{ t().cv.label }}
+      </a>
+      <a
         class="btn"
         href="https://www.linkedin.com/in/victor-carnevale-fornaziero-9771aa151/"
         data-umami-event="contact-linkedin"

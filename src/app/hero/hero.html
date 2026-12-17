@@ -37,6 +37,15 @@
         <a href="#projetos" class="btn btn-primary" data-umami-event="hero-see-projects">
           {{ t().hero.cta }}
         </a>
+        <a
+          class="btn"
+          [href]="t().cv.file"
+          download
+          data-umami-event="download-cv"
+          [attr.data-umami-event-lang]="lang()"
+        >
+          <span aria-hidden="true">↓</span> {{ t().cv.label }}
+        </a>
         <a href="https://github.com/fonaziero" class="btn" data-umami-event="hero-github">GitHub</a>
         <a
           href="https://www.linkedin.com/in/victor-carnevale-fornaziero-9771aa151/"

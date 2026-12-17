@@ -20,6 +20,7 @@ export interface Job {
 export interface Content {
   meta: { title: string; description: string; ogDescription: string };
   nav: { projects: string; stack: string; experience: string; contact: string };
+  cv: { label: string; file: string };
   hero: {
     status: string;
     tagline: string;
@@ -74,6 +75,7 @@ const PT: Content = {
       'Construo produtos web de ponta a ponta — e coloco IA para trabalhar dentro deles.',
   },
   nav: { projects: 'Projetos', stack: 'Stack', experience: 'Experiência', contact: 'Contato' },
+  cv: { label: 'Baixar currículo', file: 'cv/curriculo-victor-fornaziero.pdf' },
   hero: {
     status: 'disponível para novas oportunidades',
     tagline:
@@ -216,6 +218,7 @@ const EN: Content = {
     ogDescription: 'I build web products end to end — and put AI to work inside them.',
   },
   nav: { projects: 'Projects', stack: 'Stack', experience: 'Experience', contact: 'Contact' },
+  cv: { label: 'Download résumé', file: 'cv/resume-victor-fornaziero.pdf' },
   hero: {
     status: 'open to new opportunities',
     tagline:
