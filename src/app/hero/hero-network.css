@@ -1,0 +1,85 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.network {
+  width: 100%;
+  height: 100%;
+  /* Mais fraca atrás do texto (esquerda), sem sumir: o topo continua todo preenchido. */
+  --network-fade: linear-gradient(90deg, rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.55) 40%, #000 70%);
+  -webkit-mask-image: var(--network-fade);
+  mask-image: var(--network-fade);
+}
+
+.syn {
+  fill: none;
+  stroke: var(--acc);
+  stroke-opacity: 0.09;
+  stroke-width: 1;
+}
+
+.node {
+  fill: var(--bg);
+  stroke: var(--acc);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+}
+
+/*
+ * Sinais. Como o letreiro, rodam sempre (escolha de design); o botão ❚❚ pausa tudo.
+ * Com pathLength="1", o traço tem comprimento 1 em qualquer fio: dashoffset 1 = apagado,
+ * 0 = aceso por inteiro, -1 = apagado de novo (a luz "sai" pela ponta, seguindo o caminho).
+ * Cada fio leva 0.45s para acender (25% de 1.8s), igual ao STEP_S de hero-network.ts.
+ */
+.sparks,
+.hits {
+  filter: drop-shadow(0 0 4px var(--acc));
+}
+
+.spark {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  /* Apagado até a sua vez (animation-delay); depois, a animação roda uma vez só. */
+  stroke-dashoffset: 1;
+  animation: spark 1.8s linear forwards;
+}
+
+@keyframes spark {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  25% {
+    stroke-dashoffset: 0;
+  }
+  /* Fica aceso um pouco, para ver o caminho se formar. */
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+.hit {
+  fill: var(--acc);
+  opacity: 0;
+  animation: hit 0.9s ease-out forwards;
+}
+
+@keyframes hit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

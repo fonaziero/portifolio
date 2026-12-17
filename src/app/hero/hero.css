@@ -4,60 +4,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* ---------- Rede neural decorativa ---------- */
-
-.network {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  /* Mais fraca atrás do texto (esquerda), sem sumir: o topo continua todo preenchido. */
-  --network-fade: linear-gradient(90deg, rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.55) 40%, #000 70%);
-  -webkit-mask-image: var(--network-fade);
-  mask-image: var(--network-fade);
-}
-
-.syn {
-  fill: none;
-  stroke: var(--acc);
-  stroke-opacity: 0.09;
-  stroke-width: 1;
-}
-
-.flow {
-  fill: none;
-  stroke: var(--acc);
-  stroke-opacity: 0.75;
-  stroke-width: 1.5;
-  stroke-dasharray: 10 640;
-  stroke-linecap: round;
-  animation: flow 3.6s linear infinite;
-}
-
-@keyframes flow {
-  from {
-    stroke-dashoffset: 650;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.node {
-  fill: var(--bg);
-  stroke: var(--acc);
-  stroke-opacity: 0.4;
-  stroke-width: 1.5;
-  animation: pulse 3s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% {
-    stroke-opacity: 1;
-    fill: var(--acc);
-  }
-}
-
 /* ---------- Apresentação ---------- */
 
 .inner {
@@ -263,8 +209,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow,
-  .node,
   .cursor {
     animation: none;
   }

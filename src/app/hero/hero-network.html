@@ -1,0 +1,41 @@
+<svg class="network" viewBox="0 0 1800 700" preserveAspectRatio="xMidYMid slice">
+  @for (l of network.lines; track $index) {
+    <line class="syn" [attr.x1]="l.x1" [attr.y1]="l.y1" [attr.x2]="l.x2" [attr.y2]="l.y2"></line>
+  }
+
+  <!-- Sinais: cada fio acende em sequência, de um nó ao próximo. -->
+  <g class="sparks">
+    @for (p of pulses(); track p.id) {
+      @for (s of p.sparks; track $index) {
+        <line
+          class="spark"
+          pathLength="1"
+          [attr.x1]="s.x1"
+          [attr.y1]="s.y1"
+          [attr.x2]="s.x2"
+          [attr.y2]="s.y2"
+          [style.animation-delay]="s.delay"
+        ></line>
+      }
+    }
+  </g>
+
+  @for (n of network.nodes; track $index) {
+    <circle class="node" [attr.cx]="n.x" [attr.cy]="n.y" r="5"></circle>
+  }
+
+  <g class="hits">
+    @for (p of pulses(); track p.id) {
+      @for (h of p.hits; track $index; let last = $last) {
+        <circle
+          class="hit"
+          [attr.cx]="h.x"
+          [attr.cy]="h.y"
+          r="5"
+          [style.animation-delay]="h.delay"
+          (animationend)="last && finished(p.id)"
+        ></circle>
+      }
+    }
+  </g>
+</svg>

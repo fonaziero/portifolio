@@ -13,74 +13,16 @@ import { isPlatformBrowser } from '@angular/common';
 import { I18n } from '../shared/i18n';
 import { PHOTO } from '../shared/site';
 import { Motion, prefersReducedMotion } from '../shared/motion';
-
-interface NetLine {
-  cls: 'syn' | 'flow';
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  delay: string;
-}
-
-interface NetNode {
-  x: number;
-  y: number;
-  delay: string;
-}
-
-/**
- * Área do desenho (deve bater com o viewBox em hero.html). É larga de propósito: com
- * `preserveAspectRatio="xMidYMid slice"` a rede sempre cobre o topo inteiro e fica centralizada,
- * cortando só as sobras das laterais em telas mais estreitas.
- */
-const VIEW_W = 1800;
-const VIEW_H = 700;
-const MARGIN = 60;
-
-/** Quantidade de nós em cada coluna, da esquerda para a direita (colunas igualmente espaçadas). */
-const LAYERS = [4, 6, 5, 6, 5, 6, 5, 6, 4];
-
-function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
-  const stepX = (VIEW_W - 2 * MARGIN) / (LAYERS.length - 1);
-  const cols = LAYERS.map((n, c) =>
-    Array.from({ length: n }, (_, i) => ({
-      x: Math.round(MARGIN + stepX * c),
-      y: Math.round(MARGIN + ((VIEW_H - 2 * MARGIN) / (n - 1)) * i),
-    })),
-  );
-  const lines: NetLine[] = [];
-  const nodes: NetNode[] = [];
-  let k = 0;
-  for (let c = 0; c < cols.length - 1; c++) {
-    for (const a of cols[c]) {
-      for (const b of cols[c + 1]) {
-        k++;
-        lines.push({ cls: 'syn', x1: a.x, y1: a.y, x2: b.x, y2: b.y, delay: '0s' });
-        // Uma a cada quatro conexões carrega um "sinal" animado.
-        if (k % 4 === 0) {
-          const delay = `${((k * 0.37) % 3.6).toFixed(2)}s`;
-          lines.push({ cls: 'flow', x1: a.x, y1: a.y, x2: b.x, y2: b.y, delay });
-        }
-      }
-    }
-  }
-  cols.forEach((col, ci) =>
-    col.forEach((n, ni) =>
-      nodes.push({ ...n, delay: `${((ci * 0.6 + ni * 0.45) % 3).toFixed(2)}s` }),
-    ),
-  );
-  return { lines, nodes };
-}
+import { HeroNetwork } from './hero-network';
 
 @Component({
   selector: 'app-hero',
+  imports: [HeroNetwork],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
-  protected readonly network = buildNetwork();
   private readonly i18n = inject(I18n);
   protected readonly t = this.i18n.t;
   protected readonly lang = this.i18n.lang;
