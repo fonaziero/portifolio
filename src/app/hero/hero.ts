@@ -18,6 +18,7 @@ import { ASK_URL, PHOTO } from '../shared/site';
 import { Motion } from '../shared/motion';
 import { HeroNetwork } from './hero-network';
 import { PeekBot, type BotMood } from './peek-bot/peek-bot';
+import { EasterNest } from '../season/easter-nest';
 
 /** O que o terminal mostra: uma pergunta pronta ou uma pergunta livre respondida pelo RAG. */
 interface Exchange {
@@ -42,7 +43,7 @@ const ASK_TIMEOUT_MS = 20_000;
 
 @Component({
   selector: 'app-hero',
-  imports: [HeroNetwork, PeekBot],
+  imports: [EasterNest, HeroNetwork, PeekBot],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

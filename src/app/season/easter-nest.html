@@ -1,0 +1,15 @@
+@if (show()) {
+  <svg viewBox="0 0 76 32">
+    <path class="grass back" [attr.d]="back" />
+    <g transform="rotate(-12 27 19)">
+      <ellipse class="egg pink" cx="27" cy="19" rx="7.5" ry="10" />
+      <path class="band" d="M19.6 18 h14.8 v3.4 h-14.8 Z" />
+    </g>
+    <g transform="rotate(10 46 21)">
+      <ellipse class="egg blue" cx="46" cy="21" rx="6.5" ry="8.8" />
+      <path class="band zig" d="M39.6 19 l3.2 -2.4 l3.2 2.4 l3.2 -2.4 l3.2 2.4" />
+    </g>
+    <ellipse class="egg yellow" cx="58" cy="25" rx="5" ry="6.6" />
+    <path class="grass front" [attr.d]="front" />
+  </svg>
+}

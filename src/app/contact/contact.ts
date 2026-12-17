@@ -13,6 +13,7 @@ import {
 import { track } from '../shared/analytics';
 import { I18n } from '../shared/i18n';
 import { LINKEDIN_URL, WEB3FORMS_KEY } from '../shared/site';
+import { EasterNest } from '../season/easter-nest';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'limited';
 
@@ -28,6 +29,7 @@ const STORAGE_KEY = 'contact-sent-at';
 
 @Component({
   selector: 'app-contact',
+  imports: [EasterNest],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

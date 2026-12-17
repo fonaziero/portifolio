@@ -1,0 +1,79 @@
+/* Apoiado na borda de cima do cartão (que precisa de position: relative), por fora. */
+:host {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  right: 28px;
+  z-index: 2;
+  width: 104px;
+  height: 44px;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  :host {
+    right: 20px;
+    width: 80px;
+    height: 34px;
+  }
+
+  :host([data-side='left']) {
+    left: 20px;
+  }
+}
+
+:host([data-side='left']) {
+  right: auto;
+  left: 28px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: grow 0.6s ease-out both;
+  transform-origin: bottom center;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.grass.back {
+  fill: #2f7a45;
+}
+
+.grass.front {
+  fill: #4cc46c;
+}
+
+.egg.pink {
+  fill: #f9a8d4;
+}
+
+.egg.blue {
+  fill: #93c5fd;
+}
+
+.egg.yellow {
+  fill: #fde68a;
+}
+
+.band {
+  fill: #fff4cf;
+}
+
+.band.zig {
+  fill: none;
+  stroke: #fde68a;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg {
+    animation: none;
+  }
+}

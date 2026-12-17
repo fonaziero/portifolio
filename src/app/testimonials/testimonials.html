@@ -5,6 +5,9 @@
   <div class="list">
     @for (item of t().testimonials.items; track item.name) {
       <figure class="testimonial">
+        @if ($first) {
+          <app-easter-nest side="left" />
+        }
         <!-- Os originais estão em português; na versão em inglês, a tradução. -->
         <blockquote class="quote">
           <p>{{ item.quote }}</p>

@@ -1,10 +1,11 @@
 import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Season } from '../shared/season';
+import { EasterNest } from './easter-nest';
 import { SeasonGarland } from './season-garland';
 import { SeasonSky } from './season-sky';
 
-describe('decoração das datas comemorativas', () => {
+describe('decoraÃ§Ã£o das datas comemorativas', () => {
   afterEach(() => delete document.documentElement.dataset['season']);
 
   function render(component: Type<unknown>, date: string) {
@@ -15,7 +16,7 @@ describe('decoração das datas comemorativas', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('fora das datas não mostra nada e não troca a cor', () => {
+  it('fora das datas nÃ£o mostra nada e nÃ£o troca a cor', () => {
     expect(render(SeasonSky, '2026-09-10').querySelector('.sky')).toBeNull();
     expect(render(SeasonGarland, '2026-09-10').querySelector('.garland')).toBeNull();
     expect(document.documentElement.dataset['season']).toBeUndefined();
@@ -36,16 +37,21 @@ describe('decoração das datas comemorativas', () => {
     expect(host.querySelectorAll('.p svg').length).toBeGreaterThan(0);
   });
 
-  it('no Ano-Novo estouram fogos, cada um com suas faíscas', () => {
+  it('no Ano-Novo estouram fogos, cada um com suas faÃ­scas', () => {
     const host = render(SeasonSky, '2026-12-31');
     expect(host.querySelector('.sky')?.getAttribute('data-kind')).toBe('firework');
     expect(host.querySelectorAll('.p').length).toBe(7);
     expect(host.querySelectorAll('.p:first-child .spark').length).toBe(12);
   });
 
-  it('na Páscoa caem ovos', () => {
+  it('na PÃ¡scoa caem ovos', () => {
     const host = render(SeasonSky, '2027-03-28');
     expect(host.querySelector('.sky')?.getAttribute('data-kind')).toBe('egg');
+  });
+
+  it('o mato com ovos sÃ³ aparece na PÃ¡scoa', () => {
+    expect(render(EasterNest, '2027-03-28').querySelector('svg')).not.toBeNull();
+    expect(render(EasterNest, '2026-12-17').querySelector('svg')).toBeNull();
   });
 
   it('na Festa Junina tem bandeirinhas e nada caindo', () => {
@@ -55,7 +61,7 @@ describe('decoração das datas comemorativas', () => {
     ).toBe('flags');
   });
 
-  it('é só enfeite: escondido de leitores de tela', () => {
+  it('Ã© sÃ³ enfeite: escondido de leitores de tela', () => {
     expect(render(SeasonSky, '2026-12-17').getAttribute('aria-hidden')).toBe('true');
     expect(render(SeasonGarland, '2026-12-17').getAttribute('aria-hidden')).toBe('true');
   });
