@@ -35,44 +35,89 @@
       </div>
     </div>
 
-    <div class="terminal">
-      <div class="terminal-bar">
-        <span class="window-dot"></span>
-        <span class="window-dot"></span>
-        <span class="window-dot"></span>
-        <span class="terminal-title">{{ t().hero.terminal }}</span>
-        <span class="terminal-state" [class.busy]="!done()">
-          <span class="dot" aria-hidden="true">●</span>
-          {{ done() ? t().hero.ready : t().hero.generating }}
-        </span>
-      </div>
-
-      <div class="scan" aria-hidden="true"></div>
-
-      <div class="terminal-body">
-        <div class="prompt">
-          <span aria-hidden="true">$ ask </span>
-          <span class="prompt-question">"{{ current().question }}"</span>
+    <div class="terminal-wrap">
+      <app-peek-bot [mood]="botMood()" />
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="window-dot"></span>
+          <span class="window-dot"></span>
+          <span class="window-dot"></span>
+          <span class="terminal-title">{{ t().hero.terminal }}</span>
+          <span class="terminal-state" [class.busy]="!done()">
+            <span class="dot" aria-hidden="true">●</span>
+            {{ thinking() ? t().hero.ask.thinking : done() ? t().hero.ready : t().hero.generating }}
+          </span>
         </div>
 
-        <!-- Leitores de tela recebem a resposta inteira, uma vez; a digitação é só visual. -->
-        <p class="sr-only" aria-live="polite">{{ done() ? current().answer : '' }}</p>
-        <div class="answer" aria-hidden="true">
-          {{ typedAnswer() }} <span class="cursor"></span>
-        </div>
+        <div class="scan" aria-hidden="true"></div>
 
-        <div class="questions" role="group" [attr.aria-label]="t().a11y.questions">
-          @for (q of questions(); track $index; let i = $index) {
-            <button
-              type="button"
-              class="chip"
-              [attr.aria-pressed]="i === picked()"
-              (click)="pick(i)"
-              data-umami-event="ask-question"
-              [attr.data-umami-event-question]="i + 1"
-            >
-              {{ q.label }}
-            </button>
+        <div class="terminal-body">
+          <div class="prompt">
+            <span aria-hidden="true">$ ask </span>
+            <span class="prompt-question">"{{ current().question }}"</span>
+          </div>
+
+          <!-- Leitores de tela recebem a resposta inteira, uma vez; a digitação é só visual. -->
+          <p class="sr-only" aria-live="polite">
+            {{ done() ? current().answer : '' }}
+            @if (done() && current().sources?.length) {
+              {{ t().hero.ask.sources }}: {{ current().sources!.join(', ') }}
+            }
+          </p>
+          <div class="answer" aria-hidden="true">
+            @if (thinking()) {
+              <span class="thinking">{{ t().hero.ask.thinking }}</span>
+            }
+            {{ typedAnswer() }} <span class="cursor"></span>
+            @if (done() && current().sources?.length) {
+              <span class="sources">
+                <span class="sources-label">{{ t().hero.ask.sources }}:</span>
+                @for (source of current().sources; track source) {
+                  <span class="source">{{ source }}</span>
+                }
+              </span>
+            }
+          </div>
+
+          <div class="questions" role="group" [attr.aria-label]="t().a11y.questions">
+            @for (q of questions(); track $index; let i = $index) {
+              <button
+                type="button"
+                class="chip"
+                [attr.aria-pressed]="i === picked() && !custom()"
+                (click)="pick(i)"
+                data-umami-event="ask-question"
+                [attr.data-umami-event-question]="i + 1"
+              >
+                {{ q.label }}
+              </button>
+            }
+          </div>
+
+          @if (askEnabled) {
+            <form class="ask" (submit)="ask($event)">
+              <label class="sr-only" for="ask-input">{{ t().hero.ask.label }}</label>
+              <span class="ask-prompt" aria-hidden="true">$ ask</span>
+              <input
+                id="ask-input"
+                name="question"
+                (focus)="onAskFocus(true)"
+                (blur)="onAskFocus(false)"
+                type="text"
+                maxlength="300"
+                autocomplete="off"
+                [placeholder]="t().hero.ask.placeholder"
+              />
+              <button
+                type="submit"
+                class="ask-send"
+                [disabled]="thinking()"
+                [attr.aria-label]="t().hero.ask.send"
+              >
+                <span class="ask-send-text">{{ t().hero.ask.send }}</span>
+                <span aria-hidden="true">↵</span>
+              </button>
+            </form>
           }
         </div>
       </div>

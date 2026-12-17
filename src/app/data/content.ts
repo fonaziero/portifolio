@@ -38,6 +38,16 @@ export interface Content {
     ready: string;
     generating: string;
     questions: Question[];
+    /** Pergunta livre respondida pelo RAG (worker/). */
+    ask: {
+      label: string;
+      placeholder: string;
+      send: string;
+      thinking: string;
+      sources: string;
+      error: string;
+      limited: string;
+    };
   };
   projects: {
     eyebrow: string;
@@ -141,6 +151,15 @@ const PT: Content = {
           'Sim! Aberto a vagas remotas, híbridas em SP\ne oportunidades internacionais com relocation.',
       },
     ],
+    ask: {
+      label: 'Pergunte qualquer coisa sobre o Victor',
+      placeholder: 'pergunte qualquer coisa…',
+      send: 'Perguntar',
+      thinking: 'buscando…',
+      sources: 'fontes',
+      error: 'Não consegui responder agora. Tente uma das perguntas abaixo.',
+      limited: 'Muitas perguntas em pouco tempo. Espere um minutinho e tente de novo.',
+    },
   },
   projects: {
     eyebrow: '01 / projetos',
@@ -321,6 +340,15 @@ const EN: Content = {
           'Yes! Open to remote roles, hybrid in São Paulo\nand international opportunities with relocation.',
       },
     ],
+    ask: {
+      label: 'Ask anything about Victor',
+      placeholder: 'ask me anything…',
+      send: 'Ask',
+      thinking: 'searching…',
+      sources: 'sources',
+      error: "Couldn't answer right now. Try one of the questions below.",
+      limited: 'Too many questions in a short time. Wait a minute and try again.',
+    },
   },
   projects: {
     eyebrow: '01 / projects',

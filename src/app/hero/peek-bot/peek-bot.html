@@ -1,0 +1,51 @@
+<!-- Cabeça: fica atrás do terminal, só a parte de cima aparece. -->
+<svg class="head" viewBox="0 0 80 64" width="80" height="64">
+  <g class="tilt">
+    <line class="antenna" x1="40" y1="6" x2="40" y2="16"></line>
+    <circle class="antenna-dot" cx="40" cy="5" r="4"></circle>
+    <rect class="ear" x="3" y="30" width="5" height="12" rx="2.5"></rect>
+    <rect class="ear" x="72" y="30" width="5" height="12" rx="2.5"></rect>
+    <rect class="face" x="8" y="16" width="64" height="44" rx="14"></rect>
+
+    @switch (mood()) {
+      @case ('happy') {
+        <path class="line" d="M23 38 Q28 31 33 38"></path>
+        <path class="line" d="M47 38 Q52 31 57 38"></path>
+        <path class="line mouth" d="M33 46 Q40 52 47 46"></path>
+      }
+      @case ('confused') {
+        <rect class="eye" x="25" y="33" width="6" height="6" rx="3"></rect>
+        <rect class="eye" x="47.5" y="29" width="9" height="14" rx="4.5"></rect>
+        <path class="line mouth" d="M32 50 q4 -3 8 0 t8 0"></path>
+      }
+      @case ('angry') {
+        <path class="line brow" d="M21 27 L33 32"></path>
+        <path class="line brow" d="M59 27 L47 32"></path>
+        <rect class="eye" x="24.5" y="33" width="7" height="8" rx="3"></rect>
+        <rect class="eye" x="48.5" y="33" width="7" height="8" rx="3"></rect>
+        <path class="line mouth" d="M33 51 Q40 46 47 51"></path>
+      }
+      @default {
+        <g class="look">
+          <g class="blink">
+            <rect class="eye" x="24.5" y="30" width="7" height="12" rx="3.5"></rect>
+            <rect class="eye" x="48.5" y="30" width="7" height="12" rx="3.5"></rect>
+          </g>
+        </g>
+      }
+    }
+  </g>
+</svg>
+
+@if (mood() === 'confused') {
+  <span class="bubble">?</span>
+}
+@if (mood() === 'angry') {
+  <span class="bubble">#!</span>
+}
+
+<!-- Mãos: na frente do terminal, segurando a borda. -->
+<svg class="hands" viewBox="0 0 80 10" width="80" height="10">
+  <rect x="14" y="1" width="14" height="8" rx="4"></rect>
+  <rect x="52" y="1" width="14" height="8" rx="4"></rect>
+</svg>

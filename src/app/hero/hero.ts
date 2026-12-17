@@ -10,14 +10,35 @@ import {
   untracked,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { track } from '../shared/analytics';
 import { I18n } from '../shared/i18n';
-import { PHOTO } from '../shared/site';
-import { Motion, prefersReducedMotion } from '../shared/motion';
+import { ASK_URL, PHOTO } from '../shared/site';
+import { Motion } from '../shared/motion';
 import { HeroNetwork } from './hero-network';
+import { PeekBot, type BotMood } from './peek-bot/peek-bot';
+
+/** O que o terminal mostra: uma pergunta pronta ou uma pergunta livre respondida pelo RAG. */
+interface Exchange {
+  question: string;
+  answer: string;
+  sources?: string[];
+}
+
+/** Reações que o Worker pode devolver. */
+const MOODS: BotMood[] = ['happy', 'confused', 'angry'];
+
+/** Por quanto tempo o robô mantém uma reação antes de voltar ao normal. */
+const MOOD_MS = 6000;
+
+/** Intervalo entre uma palavra e outra no efeito de digitação. */
+const WORD_MS = 55;
+
+/** Tempo máximo de espera pela resposta do RAG. */
+const ASK_TIMEOUT_MS = 20_000;
 
 @Component({
   selector: 'app-hero',
-  imports: [HeroNetwork],
+  imports: [HeroNetwork, PeekBot],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,24 +54,127 @@ export class Hero {
   protected readonly picked = signal(0);
   private readonly typed = signal(0);
 
-  protected readonly current = computed(() => this.questions()[this.picked()]);
+  /** Pergunta livre (RAG); quando existe, tem prioridade sobre as perguntas prontas. */
+  protected readonly custom = signal<Exchange | null>(null);
+  protected readonly thinking = signal(false);
+  private readonly askUrl = inject(ASK_URL);
+  protected readonly askEnabled = !!this.askUrl;
+  private request?: AbortController;
+
+  /** Reação do robô que espia por trás do terminal. */
+  protected readonly botMood = signal<BotMood>('idle');
+  private moodTimer?: ReturnType<typeof setTimeout>;
+
+  protected readonly current = computed<Exchange>(
+    () => this.custom() ?? this.questions()[this.picked()],
+  );
   protected readonly typedAnswer = computed(() => this.current().answer.slice(0, this.typed()));
-  protected readonly done = computed(() => this.typed() >= this.current().answer.length);
+  protected readonly done = computed(
+    () => !this.thinking() && this.typed() >= this.current().answer.length,
+  );
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private timer?: ReturnType<typeof setInterval>;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(this.timer);
+      clearTimeout(this.moodTimer);
+      this.request?.abort();
+    });
     // Digita de novo sempre que a pergunta ou o idioma mudam.
     effect(() => {
       this.current();
       untracked(() => this.type());
     });
+    // Trocou o idioma: a resposta livre estava no idioma antigo, volta para as prontas.
+    effect(() => {
+      this.lang();
+      untracked(() => this.reset());
+    });
   }
 
   protected pick(index: number): void {
+    this.reset();
     this.picked.set(index);
+    this.react('happy');
+  }
+
+  /** Enquanto o visitante digita, o robô olha para o campo. */
+  protected onAskFocus(focused: boolean): void {
+    const mood = this.botMood();
+    if (focused && mood === 'idle') this.botMood.set('watching');
+    if (!focused && mood === 'watching') this.botMood.set('idle');
+  }
+
+  /** Mostra uma reação por alguns segundos e volta ao normal. */
+  private react(mood: BotMood): void {
+    clearTimeout(this.moodTimer);
+    this.botMood.set(mood);
+    if (mood === 'thinking') return;
+    this.moodTimer = setTimeout(() => this.botMood.set('idle'), MOOD_MS);
+  }
+
+  /** Pergunta livre: busca os trechos do currículo mais parecidos e o Gemini responde (worker/). */
+  protected async ask(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const input = form.elements.namedItem('question') as HTMLInputElement;
+    const question = input.value.trim().replace(/\s+/g, ' ');
+    if (question.length < 2 || this.thinking()) return;
+
+    this.reset();
+    input.value = '';
+    const request = (this.request = new AbortController());
+    const timeout = setTimeout(() => request.abort(), ASK_TIMEOUT_MS);
+    this.thinking.set(true);
+    this.react('thinking');
+    this.custom.set({ question, answer: '' });
+    track('ask-ai', { lang: this.lang() });
+
+    const texts = this.t().hero.ask;
+    let result: Exchange;
+    let mood: BotMood = 'confused';
+    try {
+      const response = await fetch(this.askUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, lang: this.lang() }),
+        signal: request.signal,
+      });
+      if (response.status === 429) {
+        result = { question, answer: texts.limited };
+      } else {
+        if (!response.ok) throw new Error(`victor.ai respondeu ${response.status}`);
+        const data = (await response.json()) as {
+          answer: string;
+          sources?: { title: string }[];
+          mood?: BotMood;
+        };
+        result = { question, answer: data.answer, sources: data.sources?.map((s) => s.title) };
+        mood = data.mood && MOODS.includes(data.mood) ? data.mood : 'happy';
+      }
+    } catch {
+      // Cancelada por outra pergunta, troca de idioma ou saída da página: não mostra nada.
+      if (this.request !== request) return;
+      result = { question, answer: texts.error };
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (this.request !== request) return;
+    this.request = undefined;
+    this.thinking.set(false);
+    this.custom.set(result);
+    this.react(mood);
+  }
+
+  /** Cancela a pergunta livre em andamento e volta para as perguntas prontas. */
+  private reset(): void {
+    this.request?.abort();
+    this.request = undefined;
+    if (this.thinking()) this.react('idle');
+    this.thinking.set(false);
+    this.custom.set(null);
   }
 
   /** Efeito de "LLM gerando resposta": revela o texto aos poucos. */
@@ -58,15 +182,19 @@ export class Hero {
     clearInterval(this.timer);
     const full = this.current().answer;
     // No servidor (pré-renderização) a resposta sai completa: bom para SEO e sem timers.
-    if (!this.isBrowser || prefersReducedMotion() || this.motion.paused()) {
+    // Digitar texto não é movimento na tela, então roda mesmo com "reduzir animações" no sistema;
+    // quem quiser a resposta inteira na hora usa o botão de pausar animações.
+    if (!this.isBrowser || this.motion.paused()) {
       this.typed.set(full.length);
       return;
     }
+    // Como um chat de IA: a resposta chega palavra por palavra.
     this.typed.set(0);
     this.timer = setInterval(() => {
-      const next = Math.min(full.length, this.typed() + 2);
+      const space = full.slice(this.typed() + 1).search(/\s/);
+      const next = space === -1 ? full.length : this.typed() + 1 + space;
       this.typed.set(next);
       if (next >= full.length) clearInterval(this.timer);
-    }, 24);
+    }, WORD_MS);
   }
 }

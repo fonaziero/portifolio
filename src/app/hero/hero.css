@@ -62,10 +62,16 @@
 
 /* ---------- Terminal "victor.ai" ---------- */
 
-.terminal {
+.terminal-wrap {
   position: relative;
   flex: 1 1 420px;
   min-width: 0;
+  margin-top: 40px;
+}
+
+.terminal {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   background: #0f1318d9;
   backdrop-filter: blur(6px);
@@ -202,14 +208,126 @@
   box-shadow: 0 0 18px -6px var(--acc);
 }
 
+/* ---------- Pergunta livre (RAG) ---------- */
+
+.thinking {
+  color: var(--text-4);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: normal;
+}
+
+.sources-label {
+  color: var(--text-4);
+}
+
+.source {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent);
+  border-radius: 999px;
+  color: var(--acc);
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line-3);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.ask:focus-within {
+  border-color: var(--acc);
+  box-shadow: 0 0 18px -8px var(--acc);
+}
+
+.ask-prompt {
+  flex: none;
+  color: var(--acc);
+  font-size: 13px;
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.ask input:focus {
+  outline: none;
+}
+
+.ask input::placeholder {
+  color: var(--text-5);
+}
+
+.ask-send {
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border: 1px solid var(--acc);
+  border-radius: 8px;
+  color: var(--acc);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ask-send:hover {
+  background: color-mix(in srgb, var(--acc) 22%, transparent);
+}
+
+@media (max-width: 480px) {
+  .ask-send-text {
+    display: none;
+  }
+}
+
+.ask-send:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
 @media (forced-colors: active) {
+  .ask:focus-within {
+    outline: 2px solid;
+  }
+
   .chip[aria-pressed='true'] {
     border-width: 3px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor {
+  .cursor,
+  .thinking {
     animation: none;
   }
 

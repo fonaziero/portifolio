@@ -33,3 +33,10 @@ export function loadAnalytics(): void {
     document.head.appendChild(s);
   }
 }
+
+/** Registra um evento no Umami, se o script estiver carregado. */
+export function track(event: string, data?: Record<string, string | number>): void {
+  (
+    globalThis as { umami?: { track(name: string, data?: Record<string, string | number>): void } }
+  ).umami?.track(event, data);
+}

@@ -10,6 +10,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { track } from '../shared/analytics';
 import { I18n } from '../shared/i18n';
 import { LINKEDIN_URL, WEB3FORMS_KEY } from '../shared/site';
 
@@ -136,9 +137,4 @@ export class Contact {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...this.recent(), Date.now()]));
     } catch {}
   }
-}
-
-/** Evento no Umami, se o script estiver carregado. */
-function track(event: string): void {
-  (globalThis as { umami?: { track(name: string): void } }).umami?.track(event);
 }

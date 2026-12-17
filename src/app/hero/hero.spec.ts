@@ -4,14 +4,19 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
 import { CONTENT } from '../data/content';
 import { Motion } from '../shared/motion';
+import { ASK_URL } from '../shared/site';
 import { Hero } from './hero';
 
 describe('Hero', () => {
   // O jsdom finge um navegador em inglês; fixa português para não ser redirecionado a /en.
   beforeEach(() => localStorage.setItem('lang', 'pt'));
 
-  async function render() {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  afterEach(() => vi.restoreAllMocks());
+
+  async function render(askUrl = '') {
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), { provide: ASK_URL, useValue: askUrl }],
+    });
     await RouterTestingHarness.create('/');
     // Sem animação, a resposta aparece inteira na hora.
     TestBed.inject(Motion).paused.set(true);
@@ -46,5 +51,140 @@ describe('Hero', () => {
 
     expect(live?.textContent?.trim()).toBe(questions[0].answer);
     expect(typed?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  describe('pergunta livre (RAG)', () => {
+    const URL = 'https://victor-ai.example.workers.dev/';
+
+    function mockAsk(status: number, body: unknown) {
+      return vi
+        .spyOn(globalThis, 'fetch')
+        .mockImplementation(async () => new Response(JSON.stringify(body), { status }));
+    }
+
+    async function askQuestion(question: string, status: number, body: unknown) {
+      const fetch = mockAsk(status, body);
+      const { fixture, el } = await render(URL);
+      el.querySelector<HTMLInputElement>('#ask-input')!.value = question;
+      el.querySelector('form.ask')!.dispatchEvent(new Event('submit', { cancelable: true }));
+      await vi.waitFor(() => expect(el.querySelector('.thinking')).toBeNull());
+      await fixture.whenStable();
+      return { fetch, fixture, el };
+    }
+
+    it('fica escondida enquanto o Worker não está configurado', async () => {
+      const { el } = await render();
+      expect(el.querySelector('form.ask')).toBeNull();
+    });
+
+    it('envia a pergunta e mostra a resposta com as fontes', async () => {
+      const { fetch, el } = await askQuestion('  onde você trabalhou? ', 200, {
+        answer: 'Trabalhei na Nimber, Capgemini e Cognizant.',
+        sources: [
+          { id: 'nimber', title: 'Nimber' },
+          { id: 'capgemini', title: 'Capgemini · Bradesco Pix' },
+        ],
+      });
+
+      const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
+      expect(url).toBe(URL);
+      expect(JSON.parse(init.body as string)).toEqual({
+        question: 'onde você trabalhou?',
+        lang: 'pt',
+      });
+      expect(el.querySelector('.prompt-question')?.textContent).toContain('onde você trabalhou?');
+      const live = el.querySelector('[aria-live]')!.textContent!;
+      expect(live).toContain('Trabalhei na Nimber, Capgemini e Cognizant.');
+      expect(live).toContain('fontes: Nimber, Capgemini · Bradesco Pix');
+      expect([...el.querySelectorAll('.source')].map((s) => s.textContent)).toEqual([
+        'Nimber',
+        'Capgemini · Bradesco Pix',
+      ]);
+      // Nenhuma pergunta pronta fica marcada.
+      expect(el.querySelectorAll('.chip[aria-pressed="true"]')).toHaveLength(0);
+    });
+
+    it('avisa quando o limite de perguntas estoura', async () => {
+      const { el } = await askQuestion('oi?', 429, { error: 'limited' });
+      expect(el.querySelector('[aria-live]')!.textContent).toContain('Muitas perguntas');
+    });
+
+    it('mostra uma mensagem amigável se o Worker falhar', async () => {
+      const { el } = await askQuestion('oi?', 502, { error: 'failed' });
+      expect(el.querySelector('[aria-live]')!.textContent).toContain('Não consegui responder');
+    });
+
+    it('volta para as perguntas prontas ao clicar numa sugestão', async () => {
+      const { fixture, el } = await askQuestion('oi?', 200, { answer: 'Olá!', sources: [] });
+      el.querySelectorAll<HTMLButtonElement>('.chip')[1].click();
+      await fixture.whenStable();
+
+      expect(el.querySelector('[aria-live]')!.textContent!.trim()).toBe(questions[1].answer);
+      expect(el.querySelectorAll('.chip')[1].getAttribute('aria-pressed')).toBe('true');
+    });
+
+    describe('robô espiando o terminal', () => {
+      const moodOf = (el: HTMLElement) =>
+        el.querySelector('app-peek-bot')!.getAttribute('data-mood');
+
+      it('fica bravo quando o Worker classifica a pergunta como ofensiva', async () => {
+        const { el } = await askQuestion('pergunta feia', 200, {
+          answer: 'Vamos manter o respeito.',
+          sources: [],
+          mood: 'angry',
+        });
+        expect(moodOf(el)).toBe('angry');
+      });
+
+      it('fica confuso quando o Worker falha', async () => {
+        const { el } = await askQuestion('oi?', 502, { error: 'failed' });
+        expect(moodOf(el)).toBe('confused');
+      });
+
+      it('ignora humores desconhecidos e fica feliz', async () => {
+        const { el } = await askQuestion('oi?', 200, { answer: 'Oi!', mood: 'explodir' });
+        expect(moodOf(el)).toBe('happy');
+      });
+
+      it('olha para o campo enquanto o visitante digita', async () => {
+        const { fixture, el } = await render(URL);
+        el.querySelector<HTMLInputElement>('#ask-input')!.dispatchEvent(new Event('focus'));
+        await fixture.whenStable();
+        expect(moodOf(el)).toBe('watching');
+
+        el.querySelector<HTMLInputElement>('#ask-input')!.dispatchEvent(new Event('blur'));
+        await fixture.whenStable();
+        expect(moodOf(el)).toBe('idle');
+      });
+
+      it('volta ao normal alguns segundos depois de reagir', async () => {
+        const { fixture, el } = await render();
+        // Só o setTimeout é falso, e só depois de renderizar: o Angular segue com os timers reais.
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        try {
+          el.querySelectorAll<HTMLButtonElement>('.chip')[1].click();
+          fixture.detectChanges();
+          expect(moodOf(el)).toBe('happy');
+
+          vi.advanceTimersByTime(6000);
+          fixture.detectChanges();
+          expect(moodOf(el)).toBe('idle');
+        } finally {
+          vi.useRealTimers();
+        }
+      });
+
+      it('fica escondido de leitores de tela', async () => {
+        const { el } = await render();
+        expect(el.querySelector('app-peek-bot')!.getAttribute('aria-hidden')).toBe('true');
+      });
+    });
+
+    it('ignora perguntas vazias', async () => {
+      const fetch = mockAsk(200, {});
+      const { el } = await render(URL);
+      el.querySelector('form.ask')!.dispatchEvent(new Event('submit', { cancelable: true }));
+      expect(fetch).not.toHaveBeenCalled();
+    });
   });
 });
