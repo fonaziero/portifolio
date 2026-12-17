@@ -2,7 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   PLATFORM_ID,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -60,6 +62,7 @@ export class Hero {
   private readonly askUrl = inject(ASK_URL);
   protected readonly askEnabled = !!this.askUrl;
   private request?: AbortController;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Reação do robô que espia por trás do terminal. */
   protected readonly botMood = signal<BotMood>('idle');
@@ -87,6 +90,7 @@ export class Hero {
       this.current();
       untracked(() => this.type());
     });
+    afterNextRender(() => this.focusAskOnLoad());
     // Trocou o idioma: a resposta livre estava no idioma antigo, volta para as prontas.
     effect(() => {
       this.lang();
@@ -98,6 +102,21 @@ export class Hero {
     this.reset();
     this.picked.set(index);
     this.react('happy');
+  }
+
+  /**
+   * Ao abrir a página, o cursor já fica no campo de pergunta. Só em computador com mouse (no celular
+   * abriria o teclado por cima da página) e só se o visitante não veio por um link para outra seção.
+   */
+  private focusAskOnLoad(): void {
+    const input = this.host.nativeElement.querySelector<HTMLInputElement>('#ask-input');
+    const desktop =
+      typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const untouched = !document.activeElement || document.activeElement === document.body;
+    if (!input || !desktop || !untouched || location.hash) return;
+    input.focus({ preventScroll: true });
+    // O evento de foco pode chegar antes de o Angular ligar os eventos do campo.
+    this.onAskFocus(true);
   }
 
   /** Enquanto o visitante digita, o robô olha para o campo. */

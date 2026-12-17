@@ -45,6 +45,8 @@ export interface Content {
       send: string;
       thinking: string;
       sources: string;
+      /** Placa em neon que o robô levanta de tempos em tempos. */
+      sign: string;
       error: string;
       limited: string;
     };
@@ -159,6 +161,7 @@ const PT: Content = {
       sources: 'fontes',
       error: 'Não consegui responder agora. Tente uma das perguntas abaixo.',
       limited: 'Muitas perguntas em pouco tempo. Espere um minutinho e tente de novo.',
+      sign: 'pergunte aqui',
     },
   },
   projects: {
@@ -348,6 +351,7 @@ const EN: Content = {
       sources: 'sources',
       error: "Couldn't answer right now. Try one of the questions below.",
       limited: 'Too many questions in a short time. Wait a minute and try again.',
+      sign: 'ask me here',
     },
   },
   projects: {

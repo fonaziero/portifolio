@@ -180,6 +180,39 @@ describe('Hero', () => {
       });
     });
 
+    describe('foco ao abrir a página', () => {
+      const desktop = () =>
+        vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query }));
+      afterEach(() => vi.unstubAllGlobals());
+
+      it('já deixa o cursor no campo de pergunta, com o robô olhando', async () => {
+        desktop();
+        const { fixture, el } = await render(URL);
+        await fixture.whenStable();
+        expect(document.activeElement?.id).toBe('ask-input');
+        expect(el.querySelector('app-peek-bot')!.getAttribute('data-mood')).toBe('watching');
+      });
+
+      it('não foca no celular, para não abrir o teclado por cima da página', async () => {
+        vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query }));
+        const { fixture } = await render(URL);
+        await fixture.whenStable();
+        expect(document.activeElement?.id).not.toBe('ask-input');
+      });
+
+      it('não foca quando o visitante chega por um link para outra seção', async () => {
+        desktop();
+        history.replaceState(null, '', '#projetos');
+        try {
+          const { fixture } = await render(URL);
+          await fixture.whenStable();
+          expect(document.activeElement?.id).not.toBe('ask-input');
+        } finally {
+          history.replaceState(null, '', location.pathname);
+        }
+      });
+    });
+
     it('ignora perguntas vazias', async () => {
       const fetch = mockAsk(200, {});
       const { el } = await render(URL);

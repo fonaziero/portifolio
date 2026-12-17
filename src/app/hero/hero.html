@@ -36,7 +36,7 @@
     </div>
 
     <div class="terminal-wrap">
-      <app-peek-bot [mood]="botMood()" />
+      <app-peek-bot [mood]="botMood()" [sign]="askEnabled ? t().hero.ask.sign : ''" />
       <div class="terminal">
         <div class="terminal-bar">
           <span class="window-dot"></span>

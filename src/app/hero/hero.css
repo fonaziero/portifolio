@@ -289,6 +289,9 @@
 
 .ask-send {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 40px;
   padding: 0 12px;
   background: color-mix(in srgb, var(--acc) 12%, transparent);

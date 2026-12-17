@@ -18,6 +18,8 @@
 }
 
 .head {
+  /* Só a cabeça recebe cliques (segredo das cócegas); o cursor não muda, para não entregar. */
+  pointer-events: auto;
   position: absolute;
   /* Um pouco acima, para a boca aparecer por cima das mãos. */
   inset: -8px 0 8px;
@@ -182,4 +184,135 @@
   :host {
     right: 20px;
   }
+}
+
+/* ---------- Placa em neon ---------- */
+
+.sign {
+  position: absolute;
+  left: 50%;
+  /* Acima da antena. */
+  bottom: 72px;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translate(-50%, 50px);
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.3s;
+}
+
+:host(.sign-up) .sign {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.sign-board {
+  position: relative;
+  z-index: 1;
+  padding: 5px 12px;
+  white-space: nowrap;
+  background: #0a0f0c;
+  border: 2px solid var(--acc);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #eafff0;
+  text-shadow:
+    0 0 4px var(--acc),
+    0 0 10px var(--acc);
+  box-shadow:
+    0 0 8px var(--acc),
+    inset 0 0 8px color-mix(in srgb, var(--acc) 40%, transparent);
+}
+
+:host(.sign-up) .sign-board {
+  animation: neon 2.2s linear infinite;
+}
+
+/* Cabos descendo da placa até as mãos, dos dois lados da cabeça. */
+.stick {
+  position: absolute;
+  top: 100%;
+  width: 3px;
+  height: 48px;
+  background: var(--line-3);
+}
+
+.stick::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  width: 11px;
+  height: 9px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--acc);
+  border-radius: 4px;
+}
+
+.stick.left {
+  left: calc(50% - 42px);
+}
+
+.stick.right {
+  left: calc(50% + 39px);
+}
+
+/* As mãos da borda sobem para segurar a placa. */
+.hands {
+  transition:
+    stroke 0.3s,
+    opacity 0.25s;
+}
+
+:host(.sign-up) .hands {
+  opacity: 0;
+}
+
+/* Neon de verdade: quase sempre aceso, com umas falhas rápidas. */
+@keyframes neon {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Segredo: cócegas (>.<) ---------- */
+
+.blush {
+  fill: #ff8fb1;
+  opacity: 0.55;
+}
+
+:host([data-mood='tickled']) .tilt {
+  animation: giggle 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes giggle {
+  from {
+    transform: rotate(-6deg) translateY(-1px);
+  }
+  to {
+    transform: rotate(6deg) translateY(1px);
+  }
+}
+
+:host([data-mood='tickled']) .bubble {
+  right: -40px;
+  font-size: 14px;
 }
