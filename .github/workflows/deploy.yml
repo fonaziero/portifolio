@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,20 +12,47 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      - name: Formatação
+        run: npm run format:check
+      - name: Testes
+        run: npx ng test --watch=false
 
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Build na raiz ("/"), porque o servidor do Lighthouse serve a pasta em localhost/.
+      - run: npx ng build
+      # Metas em lighthouserc.json: acessibilidade e SEO abaixo do mínimo barram o deploy.
+      - name: Lighthouse CI
+        run: npx @lhci/cli@0.15 autorun
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - run: npm ci
 
       # Repositório <usuario>.github.io é servido na raiz; os demais em /<nome-do-repo>/.
@@ -41,7 +69,9 @@ jobs:
           path: dist/portfolio/browser
 
   deploy:
-    needs: build
+    # Pull requests só rodam as verificações; o deploy é apenas na main.
+    if: github.event_name != 'pull_request'
+    needs: [test, lighthouse, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
