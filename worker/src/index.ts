@@ -2,7 +2,7 @@
  * API do terminal "victor.ai": recebe uma pergunta, busca os trechos mais parecidos da base de
  * conhecimento (embeddings no Workers AI) e pede ao Gemini uma resposta baseada só neles.
  *
- * POST /  { question, lang }  ->  { answer, sources: [{ id, title }], mood }
+ * POST /  { question, lang }  ->  { answer, sources: [{ id, title }], mood, followUps }
  * Erros:  400 invalid · 403 origin · 429 limited · 502 failed
  */
 import { KNOWLEDGE, type Chunk } from './knowledge';
@@ -59,9 +59,9 @@ export default {
     try {
       const context = await retrieve(env, input.question);
       const text = await generate(env, input.question, context, input.lang);
-      const { answer, sources, mood } = parseReply(text, context, input.lang);
-      if (!answer) throw new Error('Resposta vazia depois de separar as fontes');
-      return json({ answer, sources, mood }, 200, cors);
+      const reply = parseReply(text, context, input.lang, input.question);
+      if (!reply.answer) throw new Error('Resposta vazia depois de separar as fontes');
+      return json(reply, 200, cors);
     } catch (error) {
       console.error(error);
       return json({ error: 'failed' }, 502, cors);

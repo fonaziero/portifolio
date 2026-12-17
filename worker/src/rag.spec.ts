@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { KNOWLEDGE } from './knowledge';
-import { cosine, parseReply, parseRequest, systemPrompt, terms, topK } from './rag';
+import { cosine, parseFollowUps, parseReply, parseRequest, systemPrompt, terms, topK } from './rag';
 
 describe('rag', () => {
   it('calcula a similaridade de cosseno', () => {
@@ -83,6 +83,22 @@ describe('rag', () => {
       expect(reply.mood).toBe('confused');
     });
 
+    it('separa as sugestões de continuação da resposta', () => {
+      const reply = parseReply(
+        `${pix}\nFONTES: capgemini\nHUMOR: feliz\nSUGESTOES: que stack você usou lá? | e o Presettle?`,
+        context,
+        'pt',
+        'já trabalhou com bancos?',
+      );
+      expect(reply.answer).toBe(pix);
+      expect(reply.followUps).toEqual(['que stack você usou lá?', 'e o Presettle?']);
+    });
+
+    it('não sugere continuação quando fica bravo', () => {
+      const reply = parseReply('Não.\nHUMOR: bravo\nSUGESTOES: a | b c d', context, 'pt');
+      expect(reply.followUps).toEqual([]);
+    });
+
     it('reconhece o humor bravo, em português ou inglês', () => {
       expect(parseReply('Não.\nHUMOR: bravo', context, 'pt').mood).toBe('angry');
       expect(parseReply('No.\nMOOD: angry', context, 'en').mood).toBe('angry');
@@ -92,6 +108,14 @@ describe('rag', () => {
       expect(parseReply(pix, context, 'pt').mood).toBe('happy');
       expect(parseReply('Não sei contar piadas.', context, 'pt').mood).toBe('confused');
     });
+  });
+
+  it('limpa as sugestões: no máximo 2, sem marcadores, sem repetir a pergunta', () => {
+    expect(
+      parseFollowUps(' "- sabe Docker?" | 1. e Angular? | quem é você? | extra?', 'Quem é você?'),
+    ).toEqual(['sabe Docker?', 'e Angular?']);
+    expect(parseFollowUps('', 'oi')).toEqual([]);
+    expect(parseFollowUps('x'.repeat(90), 'oi')).toEqual([]);
   });
 
   it('não guarda telefone nem e-mail na base de conhecimento', () => {

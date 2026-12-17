@@ -48,7 +48,7 @@ function ask(body: unknown, origin = ORIGIN, method = 'POST'): Request {
 }
 
 function mockGemini(
-  text = 'Presettle é meu projeto favorito, antifraude com FedNow, Spring Boot e PostgreSQL.\nFONTES: [presettle]\nHUMOR: feliz',
+  text = 'Presettle é meu projeto favorito, antifraude com FedNow, Spring Boot e PostgreSQL.\nFONTES: [presettle]\nHUMOR: feliz\nSUGESTOES: e o roadmap? | que stack usou?',
   ok = true,
 ) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(
@@ -72,12 +72,14 @@ describe('worker', () => {
       answer: string;
       sources: { id: string }[];
       mood: string;
+      followUps: string[];
     };
     expect(body.answer).toBe(
       'Presettle é meu projeto favorito, antifraude com FedNow, Spring Boot e PostgreSQL.',
     );
     expect(body.sources.map((s) => s.id)).toEqual(['presettle']);
     expect(body.mood).toBe('happy');
+    expect(body.followUps).toEqual(['e o roadmap?', 'que stack usou?']);
 
     // O trecho do Presettle foi para o prompt, e a chave vai no cabeçalho, não na URL.
     const [url, init] = gemini.mock.calls[0] as [string, RequestInit];
