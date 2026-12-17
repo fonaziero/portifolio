@@ -1,0 +1,26 @@
+<section id="recomendacoes" class="section" aria-labelledby="testimonials-title">
+  <p class="eyebrow">{{ t().testimonials.eyebrow }}</p>
+  <h2 id="testimonials-title" class="section-title">{{ t().testimonials.title }}</h2>
+
+  <div class="list">
+    @for (item of t().testimonials.items; track item.name) {
+      <figure class="testimonial">
+        <!-- Os originais estão em português; na versão em inglês, a tradução. -->
+        <blockquote class="quote">
+          <p>{{ item.quote }}</p>
+        </blockquote>
+        <figcaption class="author">
+          <span class="avatar" aria-hidden="true">{{ initials(item.name) }}</span>
+          <span>
+            <span class="name">{{ item.name }}</span>
+            <span class="role">{{ item.role }} · {{ item.relation }}</span>
+          </span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <a class="more" [href]="recommendationsUrl" data-umami-event="linkedin-recommendations">
+    {{ t().testimonials.more }} →
+  </a>
+</section>

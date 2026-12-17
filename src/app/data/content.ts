@@ -11,6 +11,13 @@ export interface Item {
   text: string;
 }
 
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  relation: string;
+}
+
 export interface Job {
   period: string;
   role: string;
@@ -54,6 +61,7 @@ export interface Content {
     educationTitle: string;
     education: Item[];
   };
+  testimonials: { eyebrow: string; title: string; more: string; items: Testimonial[] };
   contact: { eyebrow: string; title: string; text: string; footer: string };
   robot: string[];
   a11y: {
@@ -188,8 +196,29 @@ const PT: Content = {
       { title: 'Inglês fluente', text: '8 meses de intercâmbio na Irlanda' },
     ],
   },
+  testimonials: {
+    eyebrow: '04 / recomendações',
+    title: 'O que dizem sobre mim',
+    more: 'Ver recomendações no LinkedIn',
+    items: [
+      {
+        quote:
+          'Foi um privilégio trabalhar com o Victor na Nimber. Para além de um programador muito competente, com um talento especial para DevOps, é alguém que deixa marca pelas pessoas que passa. Destacou-se na perícia técnica que tem, mas o que mais me fica é a forma como ajudava toda a gente, sempre com boa disposição e vontade de resolver. Foi um prazer contar com ele no dia a dia. Quem tiver a oportunidade de o ter na equipa vai ter muita sorte!',
+        name: 'Fábio Pereira',
+        role: 'Software Developer',
+        relation: 'trabalhou na mesma equipe na Nimber',
+      },
+      {
+        quote:
+          'Victor é um profissional comprometido e que gosta de desafios, está sempre disposto a aprender novas tecnologias e ajudar a equipe. Sua área principal é Developer, mas percebe-se uma evolução considerável também na área de DevOps, automação CI/CD e suporte/configuração de VMs Linux. É uma ótima pessoa, tranquila e que ajuda a manter o ambiente saudável e leve.',
+        name: 'João Lessa',
+        role: 'Tech Lead & Solution Architect',
+        relation: 'gestor direto na Nimber',
+      },
+    ],
+  },
   contact: {
-    eyebrow: '04 / contato',
+    eyebrow: '05 / contato',
     title: 'Bora construir algo juntos?',
     text: 'Aberto a vagas remotas, híbridas em São Paulo e oportunidades internacionais com relocation. Moro em Santo André, SP.',
     footer: 'feito com código e um pouco de IA',
@@ -199,6 +228,7 @@ const PT: Content = {
     'escaneando projetos…',
     'carregando a stack…',
     'lendo a trajetória…',
+    'ouvindo os colegas…',
     'bora conversar?',
   ],
   a11y: {
@@ -332,8 +362,29 @@ const EN: Content = {
       { title: 'Fluent English', text: '8 months living in Ireland' },
     ],
   },
+  testimonials: {
+    eyebrow: '04 / recommendations',
+    title: 'What people say',
+    more: 'See recommendations on LinkedIn',
+    items: [
+      {
+        quote:
+          'It was a privilege to work with Victor at Nimber. Besides being a very skilled developer with a special talent for DevOps, he leaves a mark on everyone he works with. His technical expertise stood out, but what stays with me most is how he helped everyone, always in good spirits and eager to solve things. It was a pleasure to count on him every day. Whoever gets the chance to have him on their team will be very lucky!',
+        name: 'Fábio Pereira',
+        role: 'Software Developer',
+        relation: 'worked on the same team at Nimber',
+      },
+      {
+        quote:
+          'Victor is a committed professional who enjoys challenges and is always willing to learn new technologies and help the team. His main area is development, but he has also grown considerably in DevOps, CI/CD automation and Linux VM setup and support. He is a great person, calm, and helps keep the environment healthy and light.',
+        name: 'João Lessa',
+        role: 'Tech Lead & Solution Architect',
+        relation: 'direct manager at Nimber',
+      },
+    ],
+  },
   contact: {
-    eyebrow: '04 / contact',
+    eyebrow: '05 / contact',
     title: "Let's build something together?",
     text: 'Open to remote roles, hybrid in São Paulo and international opportunities with relocation. Based in Santo André, Brazil.',
     footer: 'made with code and a bit of AI',
@@ -343,6 +394,7 @@ const EN: Content = {
     'scanning projects…',
     'loading the stack…',
     'reading the career path…',
+    'asking former teammates…',
     "let's talk?",
   ],
   a11y: {

@@ -38,7 +38,7 @@ interface Pose {
 }
 
 /** Elementos, em ordem, entre os quais a trilha passa. */
-const SECTIONS = ['#ticker', '#projetos', '#stack', '#experiencia', '#contato'];
+const SECTIONS = ['#ticker', '#projetos', '#stack', '#experiencia', '#recomendacoes', '#contato'];
 /** Abaixo desta largura não há margem lateral suficiente para a trilha. */
 const MIN_WIDTH = 1280;
 const SAMPLE_STEP = 4;

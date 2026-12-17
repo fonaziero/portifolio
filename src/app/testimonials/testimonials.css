@@ -1,0 +1,74 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 20px;
+}
+
+.testimonial {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+}
+
+.quote {
+  position: relative;
+  margin: 0;
+  padding-top: 28px;
+  color: var(--text-2);
+  font-size: 16px;
+}
+
+/* Aspas decorativas. */
+.quote::before {
+  content: '“';
+  position: absolute;
+  top: -14px;
+  left: -4px;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--acc);
+  opacity: 0.6;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--acc);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--acc);
+}
+
+.name {
+  display: block;
+  font-weight: 600;
+}
+
+.role {
+  display: block;
+  font-size: 14px;
+  color: var(--text-4);
+}
+
+.more {
+  display: inline-block;
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
