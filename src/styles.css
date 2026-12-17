@@ -32,6 +32,30 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
+/*
+ * Datas comemorativas (ver shared/season.ts): algumas trocam a cor de destaque. A troca
+ * acontece depois que a página abre, então a cor muda num esmaecer em vez de piscar.
+ */
+@property --acc {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7cf29a;
+}
+
+:root {
+  transition: --acc 0.8s ease;
+}
+
+:root[data-season='halloween'] {
+  --acc: #ff9b3d;
+  --acc-hover: #ffc58a;
+}
+
+:root[data-season='ano-novo'] {
+  --acc: #f5cf6b;
+  --acc-hover: #fbe3a3;
+}
+
 /* ==========================================================================
    Base
    ========================================================================== */
