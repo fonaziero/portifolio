@@ -6,8 +6,13 @@ describe('HeroNetwork', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.useFakeTimers();
+    // Sem sorteio: um sinal a cada 775 ms (450 + 0,5 × 650) e sempre o mesmo caminho.
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
   });
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 
   async function render() {
     const fixture = TestBed.createComponent(HeroNetwork);
@@ -28,7 +33,7 @@ describe('HeroNetwork', () => {
 
     await advance(1200);
     const first = el.querySelectorAll('.spark').length;
-    expect(first).toBe(8); // 9 colunas → 8 fios
+    expect(first).toBe(8); // um sinal; 9 colunas → 8 fios
 
     await advance(3000);
     expect(el.querySelectorAll('.spark').length).toBeGreaterThan(first);
