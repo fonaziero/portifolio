@@ -29,18 +29,25 @@ interface NetNode {
   delay: string;
 }
 
-/** Camadas da rede neural decorativa: [posição x, quantidade de nós]. */
-const LAYERS: [number, number][] = [
-  [60, 4],
-  [330, 6],
-  [600, 5],
-  [870, 6],
-  [1140, 4],
-];
+/**
+ * Área do desenho (deve bater com o viewBox em hero.html). É larga de propósito: com
+ * `preserveAspectRatio="xMidYMid slice"` a rede sempre cobre o topo inteiro e fica centralizada,
+ * cortando só as sobras das laterais em telas mais estreitas.
+ */
+const VIEW_W = 1800;
+const VIEW_H = 700;
+const MARGIN = 60;
+
+/** Quantidade de nós em cada coluna, da esquerda para a direita (colunas igualmente espaçadas). */
+const LAYERS = [4, 6, 5, 6, 5, 6, 5, 6, 4];
 
 function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
-  const cols = LAYERS.map(([x, n]) =>
-    Array.from({ length: n }, (_, i) => ({ x, y: Math.round(60 + (480 / (n - 1)) * i) })),
+  const stepX = (VIEW_W - 2 * MARGIN) / (LAYERS.length - 1);
+  const cols = LAYERS.map((n, c) =>
+    Array.from({ length: n }, (_, i) => ({
+      x: Math.round(MARGIN + stepX * c),
+      y: Math.round(MARGIN + ((VIEW_H - 2 * MARGIN) / (n - 1)) * i),
+    })),
   );
   const lines: NetLine[] = [];
   const nodes: NetNode[] = [];
