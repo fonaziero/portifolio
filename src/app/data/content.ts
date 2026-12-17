@@ -74,6 +74,9 @@ export interface Content {
       send: string;
       sending: string;
       sent: string;
+      /** Texto depois do envio; {name} vira o primeiro nome de quem escreveu. */
+      sentText: string;
+      again: string;
       error: string;
       limited: string;
       subject: string;
@@ -244,7 +247,9 @@ const PT: Content = {
       message: 'Mensagem',
       send: 'Enviar mensagem',
       sending: 'Enviando…',
-      sent: 'Mensagem enviada! Respondo em breve.',
+      sent: 'Mensagem enviada!',
+      sentText: 'Obrigado, {name}! Vou responder em breve no e-mail que você informou.',
+      again: 'Enviar outra mensagem',
       error: 'Não foi possível enviar agora. Tente de novo ou fale comigo pelo LinkedIn.',
       limited:
         'Você já me mandou mensagens hoje — obrigado! Vou responder em breve. Se for urgente, fale comigo pelo LinkedIn.',
@@ -422,7 +427,9 @@ const EN: Content = {
       message: 'Message',
       send: 'Send message',
       sending: 'Sending…',
-      sent: "Message sent! I'll get back to you soon.",
+      sent: 'Message sent!',
+      sentText: "Thanks, {name}! I'll get back to you soon at the email you provided.",
+      again: 'Send another message',
       error: "Couldn't send it right now. Please try again or reach me on LinkedIn.",
       limited:
         "You've already sent me messages today — thanks! I'll reply soon. If it's urgent, reach me on LinkedIn.",

@@ -25,12 +25,10 @@ describe('Contact', () => {
     fill('contact-message', 'Olá!');
     const submit = async () => {
       el.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
-      await vi.waitFor(() =>
-        expect(el.querySelector('button')!.textContent).not.toContain('Enviando'),
-      );
+      await vi.waitFor(() => expect(el.textContent).not.toContain('Enviando'));
       await fixture.whenStable();
     };
-    return { el, submit };
+    return { el, fixture, submit };
   }
 
   function mockFetch(ok: boolean) {
@@ -52,7 +50,23 @@ describe('Contact', () => {
     const body = JSON.parse(fetch.mock.calls[0][1]!.body as string);
     expect(body).toMatchObject({ name: 'Ana', email: 'ana@example.com', message: 'Olá!' });
     expect(body.access_key).toBeTruthy();
-    expect(el.querySelector('[role="status"]')!.textContent).toContain('Mensagem enviada');
+    // O formulário some e dá lugar à confirmação, com o primeiro nome de quem escreveu.
+    expect(el.querySelector('form')).toBeNull();
+    expect(el.querySelector('#contact-done')!.textContent).toContain('Mensagem enviada');
+    expect(el.querySelector('.done [role="status"]')!.textContent).toContain('Obrigado, Ana!');
+  });
+
+  it('permite escrever outra mensagem depois de enviar', async () => {
+    mockFetch(true);
+    const { el, fixture, submit } = await render();
+    await submit();
+
+    const again = el.querySelector<HTMLButtonElement>('.done button')!;
+    expect(again.textContent).toContain('Enviar outra mensagem');
+    again.click();
+    await fixture.whenStable();
+
+    expect(el.querySelector('.done')).toBeNull();
     expect(el.querySelector<HTMLInputElement>('#contact-name')!.value).toBe('');
   });
 
@@ -80,18 +94,31 @@ describe('Contact', () => {
     const fetch = mockFetch(true);
     const first = await render();
     await first.submit();
-    expect(first.el.querySelector('[role="status"]')!.textContent).toContain('Mensagem enviada');
+    expect(first.el.querySelector('.done button')).not.toBeNull();
 
-    TestBed.resetTestingModule();
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-    const second = await render();
+    const reload = async () => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+      return render();
+    };
+    const second = await reload();
     await second.submit();
     expect(fetch).toHaveBeenCalledTimes(2);
-    expect(second.el.querySelector('[role="status"]')!.textContent).toContain('Você já me mandou');
-    expect(second.el.querySelector('button')!.disabled).toBe(true);
+    expect(second.el.querySelector('.done [role="status"]')!.textContent).toContain(
+      'Você já me mandou',
+    );
+    // Sem botão de "enviar outra".
+    expect(second.el.querySelector('.done button')).toBeNull();
 
-    // Uma terceira tentativa nem chega ao Web3Forms.
-    await second.submit();
+    // Voltando à página, o formulário nem aparece.
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    await RouterTestingHarness.create('/');
+    const third = TestBed.createComponent(Contact);
+    third.detectChanges();
+    const el = third.nativeElement as HTMLElement;
+    expect(el.querySelector('form')).toBeNull();
+    expect(el.textContent).toContain('Você já me mandou');
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
@@ -101,7 +128,7 @@ describe('Contact', () => {
     const fetch = mockFetch(true);
     const { el, submit } = await render();
 
-    expect(el.querySelector('button')!.disabled).toBe(false);
+    expect(el.querySelector('form')).not.toBeNull();
     await submit();
     expect(fetch).toHaveBeenCalledOnce();
   });
