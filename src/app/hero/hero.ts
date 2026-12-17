@@ -1,0 +1,105 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { QUESTIONS } from '../data/content';
+import { prefersReducedMotion } from '../shared/motion';
+
+interface NetLine {
+  cls: 'syn' | 'flow';
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  delay: string;
+}
+
+interface NetNode {
+  x: number;
+  y: number;
+  delay: string;
+}
+
+/** Camadas da rede neural decorativa: [posição x, quantidade de nós]. */
+const LAYERS: [number, number][] = [
+  [60, 4],
+  [330, 6],
+  [600, 5],
+  [870, 6],
+  [1140, 4],
+];
+
+function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
+  const cols = LAYERS.map(([x, n]) =>
+    Array.from({ length: n }, (_, i) => ({ x, y: Math.round(60 + (480 / (n - 1)) * i) })),
+  );
+  const lines: NetLine[] = [];
+  const nodes: NetNode[] = [];
+  let k = 0;
+  for (let c = 0; c < cols.length - 1; c++) {
+    for (const a of cols[c]) {
+      for (const b of cols[c + 1]) {
+        k++;
+        lines.push({ cls: 'syn', x1: a.x, y1: a.y, x2: b.x, y2: b.y, delay: '0s' });
+        // Uma a cada quatro conexões carrega um "sinal" animado.
+        if (k % 4 === 0) {
+          const delay = `${((k * 0.37) % 3.6).toFixed(2)}s`;
+          lines.push({ cls: 'flow', x1: a.x, y1: a.y, x2: b.x, y2: b.y, delay });
+        }
+      }
+    }
+  }
+  cols.forEach((col, ci) =>
+    col.forEach((n, ni) => nodes.push({ ...n, delay: `${((ci * 0.6 + ni * 0.45) % 3).toFixed(2)}s` })),
+  );
+  return { lines, nodes };
+}
+
+@Component({
+  selector: 'app-hero',
+  templateUrl: './hero.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Hero {
+  protected readonly network = buildNetwork();
+  protected readonly questions = QUESTIONS;
+
+  protected readonly picked = signal(0);
+  private readonly typed = signal(0);
+
+  protected readonly current = computed(() => this.questions[this.picked()]);
+  protected readonly typedAnswer = computed(() => this.current().answer.slice(0, this.typed()));
+  protected readonly done = computed(() => this.typed() >= this.current().answer.length);
+
+  private timer?: ReturnType<typeof setInterval>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+    this.type();
+  }
+
+  protected pick(index: number): void {
+    this.picked.set(index);
+    this.type();
+  }
+
+  /** Efeito de "LLM gerando resposta": revela o texto aos poucos. */
+  private type(): void {
+    clearInterval(this.timer);
+    const full = this.current().answer;
+    if (prefersReducedMotion()) {
+      this.typed.set(full.length);
+      return;
+    }
+    this.typed.set(0);
+    this.timer = setInterval(() => {
+      const next = Math.min(full.length, this.typed() + 2);
+      this.typed.set(next);
+      if (next >= full.length) clearInterval(this.timer);
+    }, 24);
+  }
+}

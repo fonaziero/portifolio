@@ -1,0 +1,51 @@
+<section id="projetos" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 48px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">01 / projetos</p>
+<h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em">O que eu construí</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
+
+<article class="card" style="grid-column: 1 / -1; background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border: 1px solid var(--acc); color: var(--acc); border-radius: 99px">open source</span><span style="padding: 4px 10px; border: 1px solid #2A3440; color: #A9B4BF; border-radius: 99px">em desenvolvimento</span></div>
+<h3 style="margin: 0; font-size: 30px">Presettle</h3>
+<p style="margin: 0; color: #A9B4BF">Checagem antifraude antes da liquidação, pensada para instituições financeiras pequenas que adotam o FedNow (pagamentos instantâneos nos EUA). Próximo passo no roadmap: um módulo de RAG para explicar as decisões de risco.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">Java · Spring Boot · PostgreSQL · Angular</p>
+<a href="https://github.com/fonaziero/presettle" style="font-family: 'JetBrains Mono', monospace; font-size: 14px">github.com/fonaziero/presettle →</a>
+</div>
+<div style="flex: 1 1 340px; background: #0A0C0F; border: 1px solid #1C232C; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #8E9BA8">
+<div class="step" style="animation-delay: 0s">● pagamento recebido</div>
+<div class="step" style="animation-delay: 1s">  → regras de risco</div>
+<div class="step" style="animation-delay: 2s">  → score antifraude</div>
+<div class="step" style="animation-delay: 3s">  → decisão: liberar / revisar / bloquear</div>
+<div class="step" style="animation-delay: 4s">✓ liquidação</div>
+</div>
+</article>
+
+<article class="card" style="background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">IA · RAG</span>
+<h3 style="margin: 0; font-size: 22px">Chatbot de saúde com RAG</h3>
+<p style="margin: 0; color: #A9B4BF; font-size: 16px">Assistente para pacientes com busca semântica sobre a base de documentos via embeddings. Regra de segurança: nunca prescreve remédio, só indica o profissional certo. POC em projeto interno.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">OpenAI API · Embeddings · Next.js · React</p>
+</article>
+
+<article class="card" style="background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">IA · automação</span>
+<h3 style="margin: 0; font-size: 22px">Triagem de candidatos com IA</h3>
+<p style="margin: 0; color: #A9B4BF; font-size: 16px">Fluxo diário no n8n que lê candidatos coletados por scraper e usa a API do ChatGPT para pontuar a compatibilidade com cada vaga aberta do RH.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">n8n · ChatGPT API · Python</p>
+</article>
+
+<article class="card" style="background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">DevOps</span>
+<h3 style="margin: 0; font-size: 22px">CI/CD do zero</h3>
+<p style="margin: 0; color: #A9B4BF; font-size: 16px">Propus e implementei os pipelines da intranet e do site da empresa, trocando o deploy manual por GitHub Actions com Docker e runner self-hosted na VPS.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">GitHub Actions · Docker · VPS</p>
+</article>
+
+<article class="card" style="background: #0A0C0F; border: 1px dashed #2A3440; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F2B66D">em breve</span>
+<h3 style="margin: 0; font-size: 22px">Bot de memes de SP</h3>
+<p style="margin: 0; color: #A9B4BF; font-size: 16px">Agente que acompanha notícias e publica memes sobre a vida em São Paulo — CPTM, calor, preços — de forma automática.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">n8n · LLM · redes sociais</p>
+</article>
+</div>
+</section>
