@@ -20,10 +20,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 8px 20px;
 }
 
 .nav-links {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -73,4 +74,120 @@
 
 .lang-sep {
   color: var(--line-4);
+}
+
+/* ---------- Menu do celular ---------- */
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    position: relative;
+    flex-wrap: nowrap;
+    padding: 8px 12px 8px 20px;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* Três traços que viram um X quando o menu abre. */
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.25s,
+      background 0.25s;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-icon::before {
+    top: -6px;
+  }
+
+  .menu-icon::after {
+    top: 6px;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px -20px #000;
+    font-size: 17px;
+  }
+
+  .nav-links.open {
+    display: flex;
+    animation: menu-in 0.2s ease-out;
+  }
+
+  .nav-links .nav-link {
+    min-height: 48px;
+    padding: 0 20px;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .nav-links.open {
+    animation: none;
+  }
+
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    transition: none;
+  }
 }

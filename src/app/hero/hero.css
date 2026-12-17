@@ -196,9 +196,12 @@
   transition: all 0.2s;
 }
 
-.chip:hover {
-  border-color: var(--acc);
-  color: var(--text);
+/* Só com mouse: no celular o :hover fica preso depois do toque. */
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--acc);
+    color: var(--text);
+  }
 }
 
 .chip[aria-pressed='true'] {
@@ -234,10 +237,13 @@
     color 0.2s;
 }
 
-.follow-up:hover {
-  border-style: solid;
-  border-color: var(--acc);
-  color: var(--text);
+/* Só com mouse: no celular o :hover fica preso depois do toque. */
+@media (hover: hover) {
+  .follow-up:hover {
+    border-style: solid;
+    border-color: var(--acc);
+    color: var(--text);
+  }
 }
 
 .follow-up span {
@@ -350,8 +356,11 @@
   cursor: pointer;
 }
 
-.ask-send:hover {
-  background: color-mix(in srgb, var(--acc) 22%, transparent);
+/* Só com mouse: no celular o :hover fica preso depois do toque. */
+@media (hover: hover) {
+  .ask-send:hover {
+    background: color-mix(in srgb, var(--acc) 22%, transparent);
+  }
 }
 
 @media (max-width: 480px) {
@@ -384,5 +393,82 @@
 
   .scan {
     display: none;
+  }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 36px 20px 56px;
+    gap: 40px;
+  }
+
+  .intro {
+    gap: 18px;
+  }
+
+  .photo {
+    width: 88px;
+    height: 88px;
+  }
+
+  /* Botões em duas linhas cheias, em vez de um sobrando sozinho. */
+  .actions {
+    gap: 10px;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  /* Espaço para a placa do robô não encostar nos botões. */
+  .terminal-wrap {
+    margin-top: 64px;
+  }
+
+  /* Barra do terminal numa linha só. */
+  .window-dot {
+    display: none;
+  }
+
+  .terminal-bar {
+    padding: 10px 14px;
+  }
+
+  .terminal-title {
+    margin-left: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+
+  .terminal-state {
+    flex: none;
+  }
+
+  .terminal-body {
+    padding: 16px;
+  }
+
+  /* As perguntas prontas enchem as linhas, duas por linha. */
+  .chip {
+    flex: 1 1 auto;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+
+  .ask input {
+    min-height: 44px;
+  }
+
+  .ask-send {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
   }
 }

@@ -28,10 +28,13 @@
     transform 0.25s;
 }
 
-.card:hover {
-  border-color: var(--acc);
-  box-shadow: 0 0 36px -10px var(--acc);
-  transform: translateY(-3px);
+/* Só com mouse: no celular o :hover fica preso depois do toque. */
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--acc);
+    box-shadow: 0 0 36px -10px var(--acc);
+    transform: translateY(-3px);
+  }
 }
 
 .card-tag {
@@ -113,7 +116,8 @@
 
 .repo-link {
   font-family: var(--font-mono);
-  overflow-wrap: anywhere;
+  /* Quebra nas barras (<wbr>) e, só se ainda não couber, no meio da palavra. */
+  overflow-wrap: break-word;
   font-size: 14px;
 }
 
@@ -202,5 +206,35 @@
 
   .card:hover {
     transform: none;
+  }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 640px) {
+  .projects {
+    padding-top: 56px;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  .card,
+  .featured {
+    padding: 20px;
+  }
+
+  .featured {
+    gap: 24px;
+  }
+
+  .featured-title {
+    font-size: 26px;
+  }
+
+  .flow {
+    padding: 16px;
+    font-size: 13px;
   }
 }

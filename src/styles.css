@@ -85,6 +85,8 @@ p {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
+  /* No iPhone, 100vh ignora a barra do Safari; dvh acompanha a área visível. */
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -237,5 +239,19 @@ p {
 
   .dot {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Celular: margens menores para o texto ganhar largura
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .section {
+    padding: 56px 20px 32px;
+  }
+
+  .section-title {
+    margin-bottom: 28px;
   }
 }

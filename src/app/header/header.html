@@ -2,9 +2,12 @@
 
 <header class="header">
   <nav class="nav" [attr.aria-label]="t().a11y.nav">
-    <a href="#top" class="nav-link logo">victor<span class="logo-accent">.dev</span>_</a>
+    <a href="#top" class="nav-link logo" (click)="close()"
+      >victor<span class="logo-accent">.dev</span>_</a
+    >
 
-    <div class="nav-links">
+    <!-- No celular vira um painel que abre pelo botão de menu; no computador fica sempre à vista. -->
+    <div id="nav-links" class="nav-links" [class.open]="open()" (click)="close()">
       <a href="#projetos" class="nav-link" data-umami-event="nav-projects">
         {{ t().nav.projects }}
       </a>
@@ -13,22 +16,33 @@
         {{ t().nav.experience }}
       </a>
       <a href="#contato" class="nav-link" data-umami-event="nav-contact">{{ t().nav.contact }}</a>
-
-      <button
-        type="button"
-        class="lang-toggle"
-        [title]="t().a11y.switchLang"
-        (click)="i18n.toggle()"
-        data-umami-event="switch-language"
-        [attr.data-umami-event-to]="otherLang()"
-      >
-        <span [class.active]="i18n.lang() === 'pt'">PT</span>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <span [class.active]="i18n.lang() === 'en'">EN</span>
-        <span class="sr-only" [attr.lang]="otherLang() === 'en' ? 'en' : 'pt-BR'">
-          — {{ t().a11y.switchLang }}
-        </span>
-      </button>
     </div>
+
+    <button
+      type="button"
+      class="lang-toggle"
+      [title]="t().a11y.switchLang"
+      (click)="i18n.toggle()"
+      data-umami-event="switch-language"
+      [attr.data-umami-event-to]="otherLang()"
+    >
+      <span [class.active]="i18n.lang() === 'pt'">PT</span>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <span [class.active]="i18n.lang() === 'en'">EN</span>
+      <span class="sr-only" [attr.lang]="otherLang() === 'en' ? 'en' : 'pt-BR'">
+        — {{ t().a11y.switchLang }}
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="nav-links"
+      [attr.aria-expanded]="open()"
+      [attr.aria-label]="t().a11y.menu"
+      (click)="open.set(!open())"
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
   </nav>
 </header>

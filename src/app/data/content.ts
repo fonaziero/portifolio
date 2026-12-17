@@ -111,6 +111,8 @@ export interface Content {
     skip: string;
     nav: string;
     switchLang: string;
+    /** Botão que abre o menu no celular. */
+    menu: string;
     questions: string;
     flow: string;
     pause: string;
@@ -323,6 +325,7 @@ const PT: Content = {
     skip: 'Pular para o conteúdo',
     nav: 'Principal',
     switchLang: 'Switch to English',
+    menu: 'Menu de seções',
     questions: 'Perguntas sugeridas',
     flow: 'Fluxo do Presettle',
     pause: 'Pausar animações',
@@ -534,6 +537,7 @@ const EN: Content = {
     skip: 'Skip to content',
     nav: 'Main',
     switchLang: 'Mudar para português',
+    menu: 'Sections menu',
     questions: 'Suggested questions',
     flow: 'Presettle flow',
     pause: 'Pause animations',

@@ -72,3 +72,13 @@
   font-family: var(--font-mono);
   font-size: 14px;
 }
+
+@media (max-width: 640px) {
+  .list {
+    gap: 16px;
+  }
+
+  .testimonial {
+    padding: 20px;
+  }
+}

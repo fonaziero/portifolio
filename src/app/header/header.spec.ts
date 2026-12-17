@@ -39,4 +39,52 @@ describe('Header', () => {
       'Projects',
     );
   });
+
+  describe('menu do celular', () => {
+    async function render() {
+      await RouterTestingHarness.create('/');
+      const fixture = TestBed.createComponent(Header);
+      fixture.detectChanges();
+      const el = fixture.nativeElement as HTMLElement;
+      const toggle = el.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const panel = el.querySelector('#nav-links')!;
+      const click = async (target: HTMLElement) => {
+        target.click();
+        await fixture.whenStable();
+      };
+      return { fixture, el, toggle, panel, click };
+    }
+
+    it('começa fechado e diz o que controla', async () => {
+      const { toggle, panel } = await render();
+      expect(toggle.getAttribute('aria-label')).toBe('Menu de seções');
+      expect(toggle.getAttribute('aria-controls')).toBe('nav-links');
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      expect(panel.classList).not.toContain('open');
+    });
+
+    it('abre e fecha pelo botão', async () => {
+      const { toggle, panel, click } = await render();
+      await click(toggle);
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(panel.classList).toContain('open');
+      await click(toggle);
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('fecha ao escolher uma seção', async () => {
+      const { toggle, panel, click } = await render();
+      await click(toggle);
+      await click(panel.querySelector<HTMLAnchorElement>('a[href="#stack"]')!);
+      expect(panel.classList).not.toContain('open');
+    });
+
+    it('fecha com Esc', async () => {
+      const { fixture, toggle, panel, click } = await render();
+      await click(toggle);
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await fixture.whenStable();
+      expect(panel.classList).not.toContain('open');
+    });
+  });
 });

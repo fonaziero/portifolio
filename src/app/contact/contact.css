@@ -224,3 +224,19 @@ textarea:focus-visible {
   animation: none;
   stroke-dashoffset: 0;
 }
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 640px) {
+  .contact {
+    padding-bottom: 48px;
+  }
+
+  .panel {
+    padding: 36px 20px;
+  }
+
+  .footer {
+    margin-top: 28px;
+  }
+}
