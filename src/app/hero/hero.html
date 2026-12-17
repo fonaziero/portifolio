@@ -79,6 +79,16 @@
             }
           </div>
 
+          @if (done() && current().followUps?.length) {
+            <div class="follow-ups" role="group" [attr.aria-label]="t().hero.ask.followUps">
+              @for (q of current().followUps; track q) {
+                <button type="button" class="follow-up" (click)="followUp(q)">
+                  <span aria-hidden="true">↳</span> {{ q }}
+                </button>
+              }
+            </div>
+          }
+
           <div class="questions" role="group" [attr.aria-label]="t().a11y.questions">
             @for (q of questions(); track $index; let i = $index) {
               <button
@@ -118,6 +128,7 @@
                 <span aria-hidden="true">↵</span>
               </button>
             </form>
+            <p class="ask-privacy">{{ t().hero.ask.privacy }}</p>
           }
         </div>
       </div>

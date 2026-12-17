@@ -123,6 +123,40 @@ describe('Hero', () => {
       expect(el.querySelectorAll('.chip')[1].getAttribute('aria-pressed')).toBe('true');
     });
 
+    it('mostra as sugestões de continuação e pergunta ao clicar numa delas', async () => {
+      const { fetch, fixture, el } = await askQuestion('o que fez na Nimber?', 200, {
+        answer: 'Construí o BERD.',
+        sources: [],
+        followUps: ['e o roadmap?', 'que stack usou?', 'uma a mais'],
+      });
+      const group = el.querySelector('.follow-ups')!;
+      expect(group.getAttribute('role')).toBe('group');
+      expect(group.getAttribute('aria-label')).toBe('Continuar a conversa');
+      const buttons = [...group.querySelectorAll<HTMLButtonElement>('.follow-up')];
+      expect(buttons.map((b) => b.textContent!.replace('↳', '').trim())).toEqual([
+        'e o roadmap?',
+        'que stack usou?',
+      ]);
+
+      buttons[0].click();
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+      const [, init] = fetch.mock.calls[1] as [string, RequestInit];
+      expect(JSON.parse(init.body as string).question).toBe('e o roadmap?');
+      await vi.waitFor(() => expect(el.querySelector('.thinking')).toBeNull());
+      await fixture.whenStable();
+      expect(el.querySelector('.prompt-question')?.textContent).toContain('e o roadmap?');
+    });
+
+    it('não mostra sugestões de continuação nas perguntas prontas', async () => {
+      const { el } = await render(URL);
+      expect(el.querySelector('.follow-ups')).toBeNull();
+    });
+
+    it('avisa que as perguntas ficam salvas sem identificar o visitante', async () => {
+      const { el } = await render(URL);
+      expect(el.querySelector('.ask-privacy')?.textContent).toContain('sem identificar você');
+    });
+
     describe('robô espiando o terminal', () => {
       const moodOf = (el: HTMLElement) =>
         el.querySelector('app-peek-bot')!.getAttribute('data-mood');

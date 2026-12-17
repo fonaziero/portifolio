@@ -49,6 +49,10 @@ export interface Content {
       sign: string;
       error: string;
       limited: string;
+      /** Rótulo do grupo de perguntas sugeridas depois de uma resposta. */
+      followUps: string;
+      /** Aviso de que as perguntas ficam registradas, sem identificar quem perguntou. */
+      privacy: string;
     };
   };
   projects: {
@@ -162,6 +166,8 @@ const PT: Content = {
       error: 'Não consegui responder agora. Tente uma das perguntas abaixo.',
       limited: 'Muitas perguntas em pouco tempo. Espere um minutinho e tente de novo.',
       sign: 'pergunte aqui',
+      followUps: 'Continuar a conversa',
+      privacy: 'As perguntas ficam salvas, sem identificar você, para melhorar as respostas.',
     },
   },
   projects: {
@@ -352,6 +358,8 @@ const EN: Content = {
       error: "Couldn't answer right now. Try one of the questions below.",
       limited: 'Too many questions in a short time. Wait a minute and try again.',
       sign: 'ask me here',
+      followUps: 'Keep the conversation going',
+      privacy: 'Questions are saved, without identifying you, to improve the answers.',
     },
   },
   projects: {

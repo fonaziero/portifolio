@@ -24,6 +24,8 @@ interface Exchange {
   question: string;
   answer: string;
   sources?: string[];
+  /** Perguntas que o RAG sugere para continuar a conversa. */
+  followUps?: string[];
 }
 
 /** Reações que o Worker pode devolver. */
@@ -135,15 +137,28 @@ export class Hero {
   }
 
   /** Pergunta livre: busca os trechos do currículo mais parecidos e o Gemini responde (worker/). */
-  protected async ask(event: SubmitEvent): Promise<void> {
+  protected ask(event: SubmitEvent): void {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const input = form.elements.namedItem('question') as HTMLInputElement;
-    const question = input.value.trim().replace(/\s+/g, ' ');
-    if (question.length < 2 || this.thinking()) return;
+    if (this.askQuestion(input.value)) input.value = '';
+  }
 
+  /** Sugestão de continuação: pergunta como se o visitante tivesse digitado. */
+  protected followUp(question: string): void {
+    if (this.askQuestion(question)) track('ask-follow-up', { lang: this.lang() });
+  }
+
+  /** Envia a pergunta ao Worker. Devolve false quando ela é ignorada (vazia ou já há outra em andamento). */
+  private askQuestion(text: string): boolean {
+    const question = text.trim().replace(/\s+/g, ' ');
+    if (question.length < 2 || this.thinking()) return false;
+    void this.send(question);
+    return true;
+  }
+
+  private async send(question: string): Promise<void> {
     this.reset();
-    input.value = '';
     const request = (this.request = new AbortController());
     const timeout = setTimeout(() => request.abort(), ASK_TIMEOUT_MS);
     this.thinking.set(true);
@@ -169,8 +184,14 @@ export class Hero {
           answer: string;
           sources?: { title: string }[];
           mood?: BotMood;
+          followUps?: string[];
         };
-        result = { question, answer: data.answer, sources: data.sources?.map((s) => s.title) };
+        result = {
+          question,
+          answer: data.answer,
+          sources: data.sources?.map((s) => s.title),
+          followUps: data.followUps?.slice(0, 2),
+        };
         mood = data.mood && MOODS.includes(data.mood) ? data.mood : 'happy';
       }
     } catch {
