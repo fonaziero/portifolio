@@ -1,4 +1,4 @@
-<div #root class="page" [class.paused]="motion.paused()">
+<div #root class="page" [class.paused]="motion.paused()" (click)="onClick($event)">
   <app-robot-trail [root]="root" />
   <div class="page-content">
     <app-header />

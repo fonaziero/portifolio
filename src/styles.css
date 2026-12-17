@@ -51,7 +51,7 @@ body {
   scroll-margin-top: 80px;
 }
 
-main:focus {
+[tabindex='-1']:focus {
   outline: none;
 }
 

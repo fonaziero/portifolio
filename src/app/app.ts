@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Contact } from './contact/contact';
 import { Experience } from './experience/experience';
@@ -5,7 +6,7 @@ import { Header } from './header/header';
 import { Hero } from './hero/hero';
 import { Projects } from './projects/projects';
 import { RobotTrail } from './robot-trail/robot-trail';
-import { Motion } from './shared/motion';
+import { Motion, prefersReducedMotion } from './shared/motion';
 import { Stack } from './stack/stack';
 import { Ticker } from './ticker/ticker';
 
@@ -17,4 +18,26 @@ import { Ticker } from './ticker/ticker';
 })
 export class App {
   protected readonly motion = inject(Motion);
+  private readonly document = inject(DOCUMENT);
+
+  /**
+   * Links internos (`#projetos`, `#conteudo`…) rolam dentro da página atual. Sem isso, o
+   * `<base href>` faria `#projetos` em `/en` abrir a versão em português.
+   */
+  protected onClick(event: MouseEvent): void {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest?.('a[href^="#"]');
+    const id = link?.getAttribute('href')?.slice(1);
+    const target = id ? this.document.getElementById(id) : null;
+    if (!target) return;
+
+    event.preventDefault();
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    // Leva o foco junto (importante para o "pular para o conteúdo" e para leitores de tela).
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    const { pathname, search } = this.document.location;
+    this.document.defaultView?.history.replaceState(null, '', `${pathname}${search}#${id}`);
+  }
 }

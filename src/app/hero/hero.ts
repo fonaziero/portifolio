@@ -2,12 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  PLATFORM_ID,
   computed,
   effect,
   inject,
   signal,
   untracked,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { I18n } from '../shared/i18n';
 import { Motion, prefersReducedMotion } from '../shared/motion';
 
@@ -82,6 +84,7 @@ export class Hero {
   protected readonly typedAnswer = computed(() => this.current().answer.slice(0, this.typed()));
   protected readonly done = computed(() => this.typed() >= this.current().answer.length);
 
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private timer?: ReturnType<typeof setInterval>;
 
   constructor() {
@@ -101,7 +104,8 @@ export class Hero {
   private type(): void {
     clearInterval(this.timer);
     const full = this.current().answer;
-    if (prefersReducedMotion() || this.motion.paused()) {
+    // No servidor (pré-renderização) a resposta sai completa: bom para SEO e sem timers.
+    if (!this.isBrowser || prefersReducedMotion() || this.motion.paused()) {
       this.typed.set(full.length);
       return;
     }
