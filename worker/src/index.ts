@@ -7,7 +7,13 @@
  */
 import { KNOWLEDGE, type Chunk } from './knowledge';
 import type { RateLimiter } from './limiter';
+import { logQuestion, type Database } from './log';
 import { parseReply, parseRequest, systemPrompt, topK, type Lang, type Scored } from './rag';
+
+/** Só o que usamos do contexto de execução da Cloudflare. */
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+}
 
 export interface Env {
   AI: { run(model: string, input: { text: string[] }): Promise<unknown> };
@@ -16,6 +22,8 @@ export interface Env {
     idFromName(name: string): unknown;
     get(id: unknown): Pick<RateLimiter, 'allow'>;
   };
+  /** Registro anônimo das perguntas (D1). Opcional: sem ele, nada é guardado. */
+  DB?: Database;
   GEMINI_API_KEY: string;
   GEMINI_MODEL: string;
   /** Origens que podem chamar a API, separadas por vírgula. */
@@ -34,7 +42,7 @@ const EMBEDDING_MODEL = '@cf/baai/bge-m3';
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const origin = request.headers.get('Origin') ?? '';
     const allowed = env.ALLOWED_ORIGINS.split(',').map((o) => o.trim());
     if (!allowed.includes(origin)) return json({ error: 'origin' }, 403);
@@ -56,14 +64,20 @@ export default {
       return json({ error: 'limited' }, 429, cors);
     }
 
+    // O registro roda depois da resposta, sem atrasar o visitante.
+    const log = (entry: Omit<Parameters<typeof logQuestion>[1], 'lang' | 'question'>) =>
+      ctx?.waitUntil(logQuestion(env.DB, { ...input, ...entry }));
+
     try {
       const context = await retrieve(env, input.question);
       const text = await generate(env, input.question, context, input.lang);
       const reply = parseReply(text, context, input.lang, input.question);
       if (!reply.answer) throw new Error('Resposta vazia depois de separar as fontes');
+      log({ status: 'ok', reply });
       return json(reply, 200, cors);
     } catch (error) {
       console.error(error);
+      log({ status: 'failed' });
       return json({ error: 'failed' }, 502, cors);
     }
   },

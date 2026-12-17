@@ -11,6 +11,14 @@
   // Contadores de uso exatos (6 por minuto por IP; 30 por minuto e 500 por dia no total).
   "durable_objects": { "bindings": [{ "name": "LIMITS", "class_name": "RateLimiter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiter"] }],
+  // Registro anônimo das perguntas (sem IP), apagado depois de 90 dias. Ver migrations/.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "victor-ai",
+      "database_id": "d9e1ac8e-2c8f-46ae-b266-6395f084d0e7",
+    },
+  ],
   "vars": {
     "GEMINI_MODEL": "gemini-flash-lite-latest",
     "ALLOWED_ORIGINS": "https://fonaziero.github.io,http://localhost:4200",

@@ -102,6 +102,29 @@ describe('worker', () => {
     expect(calls.filter((n) => n === 1)).toHaveLength(2);
   });
 
+  it('registra a pergunta depois de responder, sem atrasar a resposta', async () => {
+    mockGemini();
+    const inserts: unknown[][] = [];
+    const DB = {
+      prepare: (sql: string) => ({
+        bind: (...values: unknown[]) => {
+          if (sql.startsWith('INSERT')) inserts.push(values);
+          return { run: async () => ({}) };
+        },
+      }),
+      batch: async () => [],
+    };
+    const pending: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (p: Promise<unknown>) => void pending.push(p) };
+
+    await worker.fetch(ask({ question: 'fale do presettle', lang: 'pt' }), makeEnv({ DB }), ctx);
+    await Promise.all(pending);
+
+    expect(inserts).toHaveLength(1);
+    expect(inserts[0].slice(0, 2)).toEqual(['pt', 'fale do presettle']);
+    expect(inserts[0].at(-1)).toBe('ok');
+  });
+
   it('recusa origens que não são o site', async () => {
     const gemini = mockGemini();
     const res = await worker.fetch(ask({ question: 'oi?' }, 'https://evil.example'), makeEnv());
