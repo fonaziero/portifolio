@@ -1,5 +1,19 @@
-<div id="ticker" aria-hidden="true" style="overflow: hidden; border-bottom: 1px solid #1C232C; padding: 14px 0; background: #0C0F13">
-  <div class="tick" style="display: flex; width: max-content; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6F7C89; white-space: nowrap">
+<div
+  id="ticker"
+  aria-hidden="true"
+  style="overflow: hidden; border-bottom: 1px solid #1c232c; padding: 14px 0; background: #0c0f13"
+>
+  <div
+    class="tick"
+    style="
+      display: flex;
+      width: max-content;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #6f7c89;
+      white-space: nowrap;
+    "
+  >
     @for (token of tokens; track $index) {
       <span style="padding-right: 36px"><span style="color: var(--acc)">▸</span> {{ token }}</span>
     }

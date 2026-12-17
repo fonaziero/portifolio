@@ -56,7 +56,9 @@ function buildNetwork(): { lines: NetLine[]; nodes: NetNode[] } {
     }
   }
   cols.forEach((col, ci) =>
-    col.forEach((n, ni) => nodes.push({ ...n, delay: `${((ci * 0.6 + ni * 0.45) % 3).toFixed(2)}s` })),
+    col.forEach((n, ni) =>
+      nodes.push({ ...n, delay: `${((ci * 0.6 + ni * 0.45) % 3).toFixed(2)}s` }),
+    ),
   );
   return { lines, nodes };
 }

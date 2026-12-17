@@ -1,49 +1,219 @@
 <section id="projetos" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 48px">
-<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">{{ t().projects.eyebrow }}</p>
-<h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em">{{ t().projects.title }}</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
+  <p
+    style="
+      margin: 0 0 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--acc);
+    "
+  >
+    {{ t().projects.eyebrow }}
+  </p>
+  <h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em">
+    {{ t().projects.title }}
+  </h2>
+  <div
+    style="
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: 20px;
+    "
+  >
+    <article
+      class="card"
+      style="
+        grid-column: 1 / -1;
+        background: #0f1318;
+        border: 1px solid #222b35;
+        border-radius: 14px;
+        padding: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+      "
+    >
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+          "
+        >
+          <span
+            style="
+              padding: 4px 10px;
+              border: 1px solid var(--acc);
+              color: var(--acc);
+              border-radius: 99px;
+            "
+            >{{ t().projects.openSource }}</span><span
+            style="
+              padding: 4px 10px;
+              border: 1px solid #2a3440;
+              color: #a9b4bf;
+              border-radius: 99px;
+            "
+            >{{ t().projects.inProgress }}</span
+          >
+        </div>
+        <h3 style="margin: 0; font-size: 30px">Presettle</h3>
+        <p style="margin: 0; color: #a9b4bf">{{ t().projects.presettle }}</p>
+        <p
+          style="
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #8e9ba8;
+          "
+        >
+          Java · Spring Boot · PostgreSQL · Angular
+        </p>
+        <a
+          href="https://github.com/fonaziero/presettle"
+          data-umami-event="presettle-repo"
+          style="font-family: 'JetBrains Mono', monospace; font-size: 14px"
+          >github.com/fonaziero/presettle →</a
+        >
+      </div>
+      <div
+        style="
+          flex: 1 1 340px;
+          background: #0a0c0f;
+          border: 1px solid #1c232c;
+          border-radius: 10px;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 14px;
+          line-height: 2;
+          color: #8e9ba8;
+        "
+      >
+        @for (step of t().projects.steps; track $index) {
+          <div class="step" [style.animation-delay]="$index + 's'">{{ step }}</div>
+        }
+      </div>
+    </article>
 
-<article class="card" style="grid-column: 1 / -1; background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border: 1px solid var(--acc); color: var(--acc); border-radius: 99px">{{ t().projects.openSource }}</span><span style="padding: 4px 10px; border: 1px solid #2A3440; color: #A9B4BF; border-radius: 99px">{{ t().projects.inProgress }}</span></div>
-<h3 style="margin: 0; font-size: 30px">Presettle</h3>
-<p style="margin: 0; color: #A9B4BF">{{ t().projects.presettle }}</p>
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">Java · Spring Boot · PostgreSQL · Angular</p>
-<a href="https://github.com/fonaziero/presettle" data-umami-event="presettle-repo" style="font-family: 'JetBrains Mono', monospace; font-size: 14px">github.com/fonaziero/presettle →</a>
-</div>
-<div style="flex: 1 1 340px; background: #0A0C0F; border: 1px solid #1C232C; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #8E9BA8">
-@for (step of t().projects.steps; track $index) {
-  <div class="step" [style.animation-delay]="$index + 's'">{{ step }}</div>
-}
-</div>
-</article>
+    <article
+      class="card"
+      style="
+        background: #0f1318;
+        border: 1px solid #222b35;
+        border-radius: 14px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      "
+    >
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">{{
+        t().projects.rag.tag
+      }}</span>
+      <h3 style="margin: 0; font-size: 22px">{{ t().projects.rag.title }}</h3>
+      <p style="margin: 0; color: #a9b4bf; font-size: 16px">{{ t().projects.rag.text }}</p>
+      <p
+        style="
+          margin: auto 0 0;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 13px;
+          color: #8e9ba8;
+        "
+      >
+        OpenAI API · Embeddings · Next.js · React
+      </p>
+    </article>
 
-<article class="card" style="background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">{{ t().projects.rag.tag }}</span>
-<h3 style="margin: 0; font-size: 22px">{{ t().projects.rag.title }}</h3>
-<p style="margin: 0; color: #A9B4BF; font-size: 16px">{{ t().projects.rag.text }}</p>
-<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">OpenAI API · Embeddings · Next.js · React</p>
-</article>
+    <article
+      class="card"
+      style="
+        background: #0f1318;
+        border: 1px solid #222b35;
+        border-radius: 14px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      "
+    >
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">{{
+        t().projects.triage.tag
+      }}</span>
+      <h3 style="margin: 0; font-size: 22px">{{ t().projects.triage.title }}</h3>
+      <p style="margin: 0; color: #a9b4bf; font-size: 16px">{{ t().projects.triage.text }}</p>
+      <p
+        style="
+          margin: auto 0 0;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 13px;
+          color: #8e9ba8;
+        "
+      >
+        n8n · ChatGPT API · Python
+      </p>
+    </article>
 
-<article class="card" style="background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">{{ t().projects.triage.tag }}</span>
-<h3 style="margin: 0; font-size: 22px">{{ t().projects.triage.title }}</h3>
-<p style="margin: 0; color: #A9B4BF; font-size: 16px">{{ t().projects.triage.text }}</p>
-<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">n8n · ChatGPT API · Python</p>
-</article>
+    <article
+      class="card"
+      style="
+        background: #0f1318;
+        border: 1px solid #222b35;
+        border-radius: 14px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      "
+    >
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)"
+        >DevOps</span
+      >
+      <h3 style="margin: 0; font-size: 22px">{{ t().projects.cicd.title }}</h3>
+      <p style="margin: 0; color: #a9b4bf; font-size: 16px">{{ t().projects.cicd.text }}</p>
+      <p
+        style="
+          margin: auto 0 0;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 13px;
+          color: #8e9ba8;
+        "
+      >
+        GitHub Actions · Docker · VPS
+      </p>
+    </article>
 
-<article class="card" style="background: #0F1318; border: 1px solid #222B35; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acc)">DevOps</span>
-<h3 style="margin: 0; font-size: 22px">{{ t().projects.cicd.title }}</h3>
-<p style="margin: 0; color: #A9B4BF; font-size: 16px">{{ t().projects.cicd.text }}</p>
-<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">GitHub Actions · Docker · VPS</p>
-</article>
-
-<article class="card" style="background: #0A0C0F; border: 1px dashed #2A3440; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F2B66D">{{ t().projects.soon }}</span>
-<h3 style="margin: 0; font-size: 22px">{{ t().projects.memes.title }}</h3>
-<p style="margin: 0; color: #A9B4BF; font-size: 16px">{{ t().projects.memes.text }}</p>
-<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8E9BA8">{{ t().projects.memesStack }}</p>
-</article>
-</div>
+    <article
+      class="card"
+      style="
+        background: #0a0c0f;
+        border: 1px dashed #2a3440;
+        border-radius: 14px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      "
+    >
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f2b66d">{{
+        t().projects.soon
+      }}</span>
+      <h3 style="margin: 0; font-size: 22px">{{ t().projects.memes.title }}</h3>
+      <p style="margin: 0; color: #a9b4bf; font-size: 16px">{{ t().projects.memes.text }}</p>
+      <p
+        style="
+          margin: auto 0 0;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 13px;
+          color: #8e9ba8;
+        "
+      >
+        {{ t().projects.memesStack }}
+      </p>
+    </article>
+  </div>
 </section>

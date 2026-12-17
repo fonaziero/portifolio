@@ -1,33 +1,258 @@
-:root{--acc:#7CF29A}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0A0C0F}
-*{box-sizing:border-box}
-a{color:#7CF29A;text-decoration:none}a:hover{color:#B6F9C8}
-.cur{display:inline-block;width:9px;height:18px;background:#7CF29A;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.grid-bg{background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px}
-.syn{stroke:var(--acc);stroke-opacity:.09;stroke-width:1;fill:none}
-.flow{stroke:var(--acc);stroke-opacity:.75;stroke-width:1.5;fill:none;stroke-dasharray:10 640;stroke-linecap:round;animation:flow 3.6s linear infinite}
-@keyframes flow{from{stroke-dashoffset:650}to{stroke-dashoffset:0}}
-.node{fill:#0A0C0F;stroke:var(--acc);stroke-opacity:.4;stroke-width:1.5;animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{50%{stroke-opacity:1;fill:var(--acc)}}
-.glow{text-shadow:0 0 28px color-mix(in srgb,var(--acc) 35%,transparent)}
-.scan{position:absolute;left:0;right:0;top:0;height:90px;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 9%,transparent),transparent);animation:scan 5s linear infinite}
-@keyframes scan{from{transform:translateY(-90px)}to{transform:translateY(420px)}}
-.dot{animation:dot 1.6s ease-in-out infinite}@keyframes dot{50%{opacity:.25}}
-.tick{animation:tick 90s linear infinite}#ticker:hover .tick{animation-play-state:paused}@keyframes tick{to{transform:translateX(-50%)}}
-.card{transition:border-color .25s,box-shadow .25s,transform .25s}
-.card:hover{border-color:var(--acc)!important;box-shadow:0 0 36px -10px var(--acc);transform:translateY(-3px)}
-.step{animation:step 5s linear infinite}@keyframes step{0%,22%,100%{color:#8E9BA8;text-shadow:none}4%,16%{color:var(--acc);text-shadow:0 0 12px var(--acc)}}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
-.flame{transform-box:fill-box;transform-origin:top;animation:flame .22s ease-in-out infinite alternate}@keyframes flame{to{transform:scaleY(.55);opacity:.4}}
-.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion: reduce){.cur,.flow,.node,.scan,.dot,.step,.eye,.flame,.bob{animation:none}.scan{display:none}.card:hover{transform:none}}
-.chip{font-family:'JetBrains Mono',monospace;font-size:13px;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer;transition:all .2s;background:transparent;color:#A9B4BF;border:1px solid #2A3440}
-.chip:hover{border-color:var(--acc);color:#E6EDF3}
-.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border-color:var(--acc);box-shadow:0 0 18px -6px var(--acc)}
-.bubble{position:absolute;top:20px;left:74px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:#E6EDF3;background:#0F1318;border:1px solid var(--acc);border-radius:8px;padding:5px 10px;box-shadow:0 0 18px -6px var(--acc)}
-.bubble.right{left:auto;right:74px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.page{position:relative;isolation:isolate;min-height:100vh;background:#0A0C0F;color:#E6EDF3;font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:17px;line-height:1.6}
-app-header{display:contents}
+:root {
+  --acc: #7cf29a;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #0a0c0f;
+}
+* {
+  box-sizing: border-box;
+}
+a {
+  color: #7cf29a;
+  text-decoration: none;
+}
+a:hover {
+  color: #b6f9c8;
+}
+.cur {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  background: #7cf29a;
+  vertical-align: -3px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.grid-bg {
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.syn {
+  stroke: var(--acc);
+  stroke-opacity: 0.09;
+  stroke-width: 1;
+  fill: none;
+}
+.flow {
+  stroke: var(--acc);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 10 640;
+  stroke-linecap: round;
+  animation: flow 3.6s linear infinite;
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 650;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.node {
+  fill: #0a0c0f;
+  stroke: var(--acc);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    stroke-opacity: 1;
+    fill: var(--acc);
+  }
+}
+.glow {
+  text-shadow: 0 0 28px color-mix(in srgb, var(--acc) 35%, transparent);
+}
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--acc) 9%, transparent),
+    transparent
+  );
+  animation: scan 5s linear infinite;
+}
+@keyframes scan {
+  from {
+    transform: translateY(-90px);
+  }
+  to {
+    transform: translateY(420px);
+  }
+}
+.dot {
+  animation: dot 1.6s ease-in-out infinite;
+}
+@keyframes dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+.tick {
+  animation: tick 90s linear infinite;
+}
+#ticker:hover .tick {
+  animation-play-state: paused;
+}
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.card {
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.card:hover {
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 36px -10px var(--acc);
+  transform: translateY(-3px);
+}
+.step {
+  animation: step 5s linear infinite;
+}
+@keyframes step {
+  0%,
+  22%,
+  100% {
+    color: #8e9ba8;
+    text-shadow: none;
+  }
+  4%,
+  16% {
+    color: var(--acc);
+    text-shadow: 0 0 12px var(--acc);
+  }
+}
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: flame 0.22s ease-in-out infinite alternate;
+}
+@keyframes flame {
+  to {
+    transform: scaleY(0.55);
+    opacity: 0.4;
+  }
+}
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cur,
+  .flow,
+  .node,
+  .scan,
+  .dot,
+  .step,
+  .eye,
+  .flame,
+  .bob {
+    animation: none;
+  }
+  .scan {
+    display: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: #a9b4bf;
+  border: 1px solid #2a3440;
+}
+.chip:hover {
+  border-color: var(--acc);
+  color: #e6edf3;
+}
+.chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  color: var(--acc);
+  border-color: var(--acc);
+  box-shadow: 0 0 18px -6px var(--acc);
+}
+.bubble {
+  position: absolute;
+  top: 20px;
+  left: 74px;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #e6edf3;
+  background: #0f1318;
+  border: 1px solid var(--acc);
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: 0 0 18px -6px var(--acc);
+}
+.bubble.right {
+  left: auto;
+  right: 74px;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #0a0c0f;
+  color: #e6edf3;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+app-header {
+  display: contents;
+}

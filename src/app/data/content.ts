@@ -61,12 +61,20 @@ const PT: Content = {
     title: 'Victor Fornaziero — Full Stack Engineer',
     description:
       'Portfólio de Victor Fornaziero, Full Stack Engineer (Angular, React, Node.js, Java) com foco em IA aplicada.',
-    ogDescription: 'Construo produtos web de ponta a ponta — e coloco IA para trabalhar dentro deles.',
+    ogDescription:
+      'Construo produtos web de ponta a ponta — e coloco IA para trabalhar dentro deles.',
   },
-  nav: { projects: 'Projetos', stack: 'Stack', experience: 'Experiência', contact: 'Contato', switchTo: 'Switch to English' },
+  nav: {
+    projects: 'Projetos',
+    stack: 'Stack',
+    experience: 'Experiência',
+    contact: 'Contato',
+    switchTo: 'Switch to English',
+  },
   hero: {
     status: 'disponível para novas oportunidades',
-    tagline: 'Full Stack Engineer que constrói produtos web de ponta a ponta — e coloca IA para trabalhar dentro deles.',
+    tagline:
+      'Full Stack Engineer que constrói produtos web de ponta a ponta — e coloca IA para trabalhar dentro deles.',
     summary:
       'Angular, React, Node.js, TypeScript e Java. 6 anos em TI, de projetos para Ford e Bradesco a uma startup portuguesa, onde integrei LLMs, RAG e automações com n8n.',
     cta: 'Ver projetos',
@@ -95,7 +103,8 @@ const PT: Content = {
       {
         label: 'está disponível?',
         question: 'está disponível?',
-        answer: 'Sim! Aberto a vagas remotas, híbridas em SP\ne oportunidades internacionais com relocation.',
+        answer:
+          'Sim! Aberto a vagas remotas, híbridas em SP\ne oportunidades internacionais com relocation.',
       },
     ],
   },
@@ -194,10 +203,17 @@ const EN: Content = {
       'Portfolio of Victor Fornaziero, Full Stack Engineer (Angular, React, Node.js, Java) focused on applied AI.',
     ogDescription: 'I build web products end to end — and put AI to work inside them.',
   },
-  nav: { projects: 'Projects', stack: 'Stack', experience: 'Experience', contact: 'Contact', switchTo: 'Mudar para português' },
+  nav: {
+    projects: 'Projects',
+    stack: 'Stack',
+    experience: 'Experience',
+    contact: 'Contact',
+    switchTo: 'Mudar para português',
+  },
   hero: {
     status: 'open to new opportunities',
-    tagline: 'Full Stack Engineer who builds web products end to end — and puts AI to work inside them.',
+    tagline:
+      'Full Stack Engineer who builds web products end to end — and puts AI to work inside them.',
     summary:
       'Angular, React, Node.js, TypeScript and Java. 6 years in tech, from projects for Ford and Bradesco to a Portuguese startup, where I integrated LLMs, RAG and n8n automations.',
     cta: 'See projects',
@@ -226,7 +242,8 @@ const EN: Content = {
       {
         label: 'are you available?',
         question: 'are you available?',
-        answer: 'Yes! Open to remote roles, hybrid in São Paulo\nand international opportunities with relocation.',
+        answer:
+          'Yes! Open to remote roles, hybrid in São Paulo\nand international opportunities with relocation.',
       },
     ],
   },
@@ -306,7 +323,7 @@ const EN: Content = {
   contact: {
     eyebrow: '04 / contact',
     title: "Let's build something together?",
-    text: "Open to remote roles, hybrid in São Paulo and international opportunities with relocation. Based in Santo André, Brazil.",
+    text: 'Open to remote roles, hybrid in São Paulo and international opportunities with relocation. Based in Santo André, Brazil.',
     footer: 'made with code and a bit of AI',
   },
   robot: [
@@ -321,6 +338,20 @@ const EN: Content = {
 export const CONTENT: Record<Lang, Content> = { pt: PT, en: EN };
 
 export const TOKENS = [
-  'angular', 'react', 'next.js', 'typescript', 'node.js', 'java', 'spring boot', 'postgresql',
-  'aws', 'docker', 'github actions', 'openai api', 'rag', 'embeddings', 'n8n', 'claude code',
+  'angular',
+  'react',
+  'next.js',
+  'typescript',
+  'node.js',
+  'java',
+  'spring boot',
+  'postgresql',
+  'aws',
+  'docker',
+  'github actions',
+  'openai api',
+  'rag',
+  'embeddings',
+  'n8n',
+  'claude code',
 ];

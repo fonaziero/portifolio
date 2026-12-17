@@ -120,7 +120,7 @@ export class RobotTrail {
       const prev = el(SECTIONS[i - 1]);
       const next = el(SECTIONS[i]);
       if (!prev || !next?.firstElementChild) continue;
-      const prevContent = prev.tagName === 'SECTION' ? prev.lastElementChild ?? prev : prev;
+      const prevContent = prev.tagName === 'SECTION' ? (prev.lastElementChild ?? prev) : prev;
       const g0 = prevContent.getBoundingClientRect().bottom - rootTop;
       const g1 = next.firstElementChild.getBoundingClientRect().top - rootTop;
       this.gaps.push({ top: g0 + 14, bottom: g1 - 14, mid: Math.round((g0 + g1) / 2) });
@@ -134,7 +134,10 @@ export class RobotTrail {
       const g = this.gaps[i];
       const prevMid = this.gaps[i - 1].mid;
       const nextMid = i + 1 < this.gaps.length ? this.gaps[i + 1].mid : H - 120;
-      const half = Math.max(80, Math.min(170, (g.mid - prevMid) / 2 - 20, (nextMid - g.mid) / 2 - 20));
+      const half = Math.max(
+        80,
+        Math.min(170, (g.mid - prevMid) / 2 - 20, (nextMid - g.mid) / 2 - 20),
+      );
       this.crossings.push({ mid: g.mid, half, lengthA: 0, lengthB: 0, xA: 0, xB: 0 });
 
       const other = side === left ? right : left;
@@ -207,7 +210,7 @@ export class RobotTrail {
       x = c.xA + (c.xB - c.xA) * e;
       y = target;
       length = c.lengthA + (c.lengthB - c.lengthA) * e;
-      tilt = Math.max(-18, Math.min(18, ((c.xB - c.xA) * de) / (2 * c.half) * 3));
+      tilt = Math.max(-18, Math.min(18, (((c.xB - c.xA) * de) / (2 * c.half)) * 3));
     }
     return { x, y, length, tilt };
   }

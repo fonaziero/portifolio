@@ -19,7 +19,9 @@ export class I18n {
       doc.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
       doc.title = t.meta.title;
       doc.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
-      doc.querySelector('meta[property="og:description"]')?.setAttribute('content', t.meta.ogDescription);
+      doc
+        .querySelector('meta[property="og:description"]')
+        ?.setAttribute('content', t.meta.ogDescription);
       try {
         localStorage.setItem(STORAGE_KEY, lang);
       } catch {}

@@ -1,17 +1,58 @@
 <section id="experiencia" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 48px">
-<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--acc)">{{ t().experience.eyebrow }}</p>
-<h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15">{{ t().experience.title }}</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 48px">
-<ol style="flex: 2 1 480px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-left: 1px solid #222B35">
-@for (job of t().experience.jobs; track $index; let first = $first, last = $last) {
-  <li style="padding-left: 28px" [style.padding-bottom]="last ? '0' : '32px'"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px" [style.color]="first ? 'var(--acc)' : '#8E9BA8'">{{ job.period }}</p><h3 style="margin: 4px 0; font-size: 20px">{{ job.role }}</h3><p style="margin: 0; color: #A9B4BF; font-size: 16px">{{ job.text }}</p></li>
-}
-</ol>
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
-<h3 style="margin: 0; font-size: 14px; font-family: 'JetBrains Mono', monospace; color: #8E9BA8; font-weight: 400">{{ t().experience.educationTitle }}</h3>
-@for (e of t().experience.education; track $index) {
-  <div><p style="margin: 0; font-weight: 600">{{ e.title }}</p><p style="margin: 0; color: #8E9BA8; font-size: 15px">{{ e.text }}</p></div>
-}
-</div>
-</div>
+  <p
+    style="
+      margin: 0 0 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--acc);
+    "
+  >
+    {{ t().experience.eyebrow }}
+  </p>
+  <h2 style="margin: 0 0 40px; font-size: 40px; line-height: 1.15">{{ t().experience.title }}</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 48px">
+    <ol
+      style="
+        flex: 2 1 480px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid #222b35;
+      "
+    >
+      @for (job of t().experience.jobs; track $index; let first = $first, last = $last) {
+        <li style="padding-left: 28px" [style.padding-bottom]="last ? '0' : '32px'">
+          <p
+            style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px"
+            [style.color]="first ? 'var(--acc)' : '#8E9BA8'"
+          >
+            {{ job.period }}
+          </p>
+          <h3 style="margin: 4px 0; font-size: 20px">{{ job.role }}</h3>
+          <p style="margin: 0; color: #a9b4bf; font-size: 16px">{{ job.text }}</p>
+        </li>
+      }
+    </ol>
+    <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+      <h3
+        style="
+          margin: 0;
+          font-size: 14px;
+          font-family: 'JetBrains Mono', monospace;
+          color: #8e9ba8;
+          font-weight: 400;
+        "
+      >
+        {{ t().experience.educationTitle }}
+      </h3>
+      @for (e of t().experience.education; track $index) {
+        <div>
+          <p style="margin: 0; font-weight: 600">{{ e.title }}</p>
+          <p style="margin: 0; color: #8e9ba8; font-size: 15px">{{ e.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
 </section>

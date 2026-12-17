@@ -38,7 +38,7 @@ npm run build      # gera dist/portfolio/browser
 ## Deploy
 
 Cada push na branch `main` publica o site no **GitHub Pages** pelo workflow em `.github/workflows/deploy.yml`.
-Em *Settings → Pages*, selecione **Source: GitHub Actions** uma única vez.
+Em _Settings → Pages_, selecione **Source: GitHub Actions** uma única vez.
 
 ## Contato
 
