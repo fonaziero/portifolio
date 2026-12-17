@@ -5,6 +5,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler d1 migrations apply victor-ai --remote && wrangler deploy",
     "test": "vitest run",
+    "eval": "node --experimental-strip-types --no-warnings eval/run.ts",
     "questions": "wrangler d1 execute victor-ai --remote --command \"SELECT created_at, lang, mood, sources, question FROM questions ORDER BY id DESC LIMIT 50\""
   },
   "devDependencies": {
