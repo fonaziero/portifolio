@@ -218,12 +218,12 @@ const PT: Content = {
       {
         period: '2022 — 2023',
         role: 'Full Stack Developer · Capgemini',
-        text: 'Java Spring Boot e Angular em projetos corporativos.',
+        text: 'Pix do Bradesco: micro-frontends em Angular e serviços em Java Spring Boot, num ambiente financeiro de missão crítica.',
       },
       {
         period: '2019 — 2022',
         role: 'Estágio → Full Stack · Cognizant',
-        text: 'Início da carreira com Angular e Java, em projetos para grandes clientes como Ford e Bradesco.',
+        text: 'Início da carreira com Angular e Java, no sistema de agendamento de serviços das concessionárias Ford. Efetivado de estagiário a júnior.',
       },
     ],
     educationTitle: 'formação',
@@ -407,12 +407,12 @@ const EN: Content = {
       {
         period: '2022 — 2023',
         role: 'Full Stack Developer · Capgemini',
-        text: 'Java Spring Boot and Angular on enterprise projects.',
+        text: "Bradesco's Pix platform: Angular micro-frontends and Java Spring Boot services in a mission-critical financial environment.",
       },
       {
         period: '2019 — 2022',
         role: 'Intern → Full Stack · Cognizant',
-        text: 'Started my career with Angular and Java, on projects for major clients such as Ford and Bradesco.',
+        text: 'Started my career with Angular and Java on the service scheduling system for Ford dealerships. Promoted from intern to junior.',
       },
     ],
     educationTitle: 'education',
